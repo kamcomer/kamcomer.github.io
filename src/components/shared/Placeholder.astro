@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** What will go here once the write-up is ready */
+  text: string
+}
+
+const { text } = Astro.props
+---
+
+<div class="rounded-3xl border border-dashed border-line-strong p-6 md:p-8">
+  <p class="text-sm font-semibold">Coming soon</p>
+  <p class="mt-2 text-muted">{text}</p>
+</div>

@@ -16,13 +16,17 @@ Requires Node 22.12+.
 
 ## Editing content
 
-Nearly everything on the site comes from two files:
+Nearly everything on the site comes from three files:
 
 | File | Contains |
 |------|----------|
 | `src/data/profile.ts` | Name, headline, bio, `openToWork` flag, socials, skills, experience |
 | `src/data/projects.ts` | Featured projects + case study content, "also built" side projects |
+| `src/data/research.ts` | Research entries shown on the home page and at `/research/[slug]` |
 
+- **Research drafts:** a research page shows a "Coming soon" box for each write-up field that is
+  missing. Fill the fields in, then set `draft: false` to drop the "Write-up in progress" label
+  and let search engines list the page. Reports go in `public/reports/`.
 - **Resume PDF:** drop a file at `public/resume.pdf` and the resume page's button switches
   from "Save as PDF" (browser print) to a direct download.
 - **GitHub stats** (repo count, languages) are fetched at build time by `src/lib/github.ts`.
@@ -40,7 +44,7 @@ src/
 ├── data/              # Site content (see above)
 ├── layouts/           # Base (head/SEO/theme) and Site (nav + footer + palette)
 ├── lib/github.ts      # Build-time GitHub stats
-├── pages/             # /, /projects/[slug], /resume, /industrial, 404
+├── pages/             # /, /projects/[slug], /research/[slug], /resume, /industrial, 404
 ├── scripts/           # Flow-field canvas used by the industrial hero
 └── styles/global.css  # Theme tokens (light/dark) and Tailwind setup
 ```
