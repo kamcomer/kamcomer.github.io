@@ -1,5 +1,6 @@
 ---
 import { links, projects, social } from "../../data/profile"
+import { research } from "../../data/research"
 
 interface Command {
   label: string
@@ -12,6 +13,7 @@ interface Command {
 const commands: Command[] = [
   { group: "Navigate", label: "Home", href: "/" },
   { group: "Navigate", label: "Selected work", href: "/#work" },
+  { group: "Navigate", label: "Research", href: "/#research" },
   { group: "Navigate", label: "Journey", href: "/#journey" },
   { group: "Navigate", label: "Resume", href: "/resume/" },
   ...projects.map((p) => ({
@@ -19,6 +21,12 @@ const commands: Command[] = [
     label: p.title,
     href: `/projects/${p.slug}/`,
     hint: p.kicker,
+  })),
+  ...research.map((r) => ({
+    group: "Research",
+    label: r.title,
+    href: `/research/${r.slug}/`,
+    hint: r.kicker,
   })),
   { group: "Connect", label: "Copy email address", action: "copy-email", hint: social.email },
   { group: "Connect", label: "Send an email", href: links.email },
