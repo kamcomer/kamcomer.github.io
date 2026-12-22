@@ -33,6 +33,8 @@ export interface Role {
   start: string
   end: string
   summary: string
+  /** Detailed bullets for the resume page, shown in place of the summary */
+  highlights?: string[]
   tech: string[]
   kind: "work" | "education"
 }
@@ -114,6 +116,13 @@ export const roles: Role[] = [
       "Built a greenfield internal platform in Python that improved release confidence, " +
       "accelerated regression cycles, and ran large-scale automated testing across isolated " +
       "customer environments.",
+    highlights: [
+      "Designed and built a greenfield four-service internal platform from scratch using Docker Compose, Python, MS SQL, and Vue.js with TypeScript.",
+      "Owned CI/CD infrastructure end-to-end with a local Jenkins server and PR preview environments, reducing release regression cycles by 60%.",
+      "Built async processing pipelines with Python async I/O and added structured logging, distributed tracing, and observability instrumentation for production debugging.",
+      "Orchestrated thousands of automated test runs across isolated customer environments and authored reusable Python libraries adopted across multiple teams.",
+      "Used FastAPI for REST API design and pandas and NumPy for internal data processing workflows while leading code reviews and maintaining documentation.",
+    ],
     tech: ["Python", "FastAPI", "Docker Compose", "MS SQL", "Jenkins"],
     kind: "work",
   },
@@ -126,6 +135,13 @@ export const roles: Role[] = [
       "Built validation and simulation tooling for automotive safety systems, including " +
       "image-recognition validation, protocol-level debugging, and firmware hardening across " +
       "safety-critical interfaces.",
+    highlights: [
+      "Built safety-critical embedded systems tooling in C, including hardware-in-the-loop simulation systems and GNU Make-based build tooling.",
+      "Contributed to internal simulation tooling used to validate embedded image recognition systems for automotive safety applications.",
+      "Performed protocol-level debugging across CAN, UDS, SPI, I2C, UART, and LIN interfaces with fuzz testing and memory analysis to harden firmware.",
+      "Worked within ISO 26262-compliant automotive programs while maintaining and extending an internal PHP and Kubernetes-backed test tracking service.",
+      "Supported a system hosting more than one million test case results and improved classification of safety and cybersecurity requirements for release decisions.",
+    ],
     tech: ["C", "HIL", "CAN", "LIN", "SPI", "I2C", "Kubernetes"],
     kind: "work",
   },

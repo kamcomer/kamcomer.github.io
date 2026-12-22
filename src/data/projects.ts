@@ -1,5 +1,4 @@
 import type { ImageMetadata } from "astro"
-import kvstoreImage from "../assets/kvstore.png"
 import moviesDemo from "../assets/frontend-demo.gif"
 
 export interface Metric {
@@ -34,6 +33,8 @@ export interface Project {
   highlights: string[]
   tags: string[]
   image?: ImageMetadata
+  /** Drawn diagram shown in place of an image */
+  visual?: "raft"
   caseStudy: CaseStudy
 }
 
@@ -59,7 +60,7 @@ export const projects: Project[] = [
       "Failure and recovery scenarios exercised on a 3-node Kubernetes cluster",
     ],
     tags: ["Python", "Raft", "asyncio", "FastAPI", "Kubernetes"],
-    image: kvstoreImage,
+    visual: "raft",
     caseStudy: {
       problem:
         "Consensus is one of those topics that reads simply on paper and gets slippery the " +

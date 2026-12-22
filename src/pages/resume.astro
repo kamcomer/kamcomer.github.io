@@ -55,13 +55,19 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
           <ol class="mt-6 space-y-7">
             {
               work.map((r) => (
-                <li class="break-inside-avoid">
+                <li class:list={[!r.highlights && "break-inside-avoid"]}>
                   <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 class="font-display text-xl font-bold">{r.company}</h3>
                     <span class="font-mono text-sm text-muted">{span(r)}</span>
                   </div>
                   <p class="font-medium">{r.title}</p>
-                  <p class="mt-2 text-muted">{r.summary}</p>
+                  {r.highlights ? (
+                    <ul class="mt-2 list-disc space-y-1.5 pl-5 text-muted">
+                      {r.highlights.map((h) => <li class="break-inside-avoid">{h}</li>)}
+                    </ul>
+                  ) : (
+                    <p class="mt-2 text-muted">{r.summary}</p>
+                  )}
                   <p class="mt-2 font-mono text-xs text-muted">{r.tech.join(" · ")}</p>
                 </li>
               ))
@@ -142,8 +148,12 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
     #palette {
       display: none;
     }
+    /* Spacing and type are rem-based, so this scales the whole page to fit two sheets */
+    html {
+      font-size: 12.5px;
+    }
     .resume {
-      font-size: 10.5pt;
+      font-size: 9.5pt;
     }
   }
 </style>
