@@ -53,6 +53,7 @@ export const research: ResearchEntry[] = [
     tags: ["gem5", "C++", "Caches", "SPEC CPU"],
     draft: false,
     date: "Fall 2026",
+    report: "/reports/victim-cache.pdf",
     question:
       "A direct-mapped cache is quick and simple, but two addresses that share a slot keep " +
       "evicting each other. Norman Jouppi's 1990 fix was a tiny buffer that catches those " +
@@ -151,6 +152,7 @@ export const research: ResearchEntry[] = [
     tags: ["gem5", "C++", "Out-of-order execution", "SPEC CPU"],
     draft: false,
     date: "Fall 2026",
+    report: "/reports/waiting-instruction-buffer.pdf",
     question:
       "When a load misses in the cache, everything that depends on it sits in the processor's small " +
       "issue queue for hundreds of cycles and blocks other work. A 2002 paper by Lebeck and " +
