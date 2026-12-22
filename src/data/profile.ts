@@ -127,7 +127,7 @@ export const roles: Role[] = [
     kind: "work",
   },
   {
-    title: "Software Engineer, Embedded Tooling & Systems",
+    title: "Embedded Test Engineer",
     company: "Gentex Corporation",
     start: "2020",
     end: "2024",
