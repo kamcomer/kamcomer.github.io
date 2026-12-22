@@ -74,6 +74,14 @@ const heading = "font-display text-4xl font-bold tracking-tight md:text-5xl"
                 <Placeholder text="What this project set out to answer, and why it matters." />
               )
             }
+            {
+              entry.diagram && (
+                <pre
+                  class="mt-8 overflow-x-auto rounded-3xl border border-line bg-bg-2 p-6 font-mono text-xs leading-relaxed text-primary"
+                  aria-label="Block diagram"
+                >{entry.diagram}</pre>
+              )
+            }
           </div>
         </div>
         <div class="reveal">
@@ -116,6 +124,32 @@ const heading = "font-display text-4xl font-bold tracking-tight md:text-5xl"
               <Placeholder text="Measured results and figures from the report." />
             )
           }
+          {
+            entry.tables && (
+              <div class="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
+                {entry.tables.map((t) => (
+                  <div class="overflow-x-auto rounded-3xl border border-line bg-bg p-6">
+                    <table class="w-full text-left text-sm tabular-nums">
+                      <caption class="mb-4 text-left font-semibold">{t.caption}</caption>
+                      <thead class="text-muted">
+                        <tr>
+                          {t.columns.map((c) => <th scope="col" class="pr-4 pb-2 font-normal">{c}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {t.rows.map(([label, ...cells]) => (
+                          <tr class="border-t border-line">
+                            <th scope="row" class="py-2.5 pr-4 font-medium">{label}</th>
+                            {cells.map((c) => <td class="py-2.5 pr-4 whitespace-nowrap">{c}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
+            )
+          }
         </div>
       </div>
     </section>
@@ -126,7 +160,7 @@ const heading = "font-display text-4xl font-bold tracking-tight md:text-5xl"
         <div class="reveal mt-10">
           {
             entry.findings ? (
-              <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div class="grid gap-4 md:grid-cols-2">
                 {entry.findings.map((f) => (
                   <div class="rounded-3xl border border-line bg-bg-3 p-6 md:p-8">
                     <h3 class="font-display text-2xl font-bold tracking-tight">{f.title}</h3>
