@@ -116,6 +116,7 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
                   <h3 class="font-display text-lg font-bold">{r.title}</h3>
                   <p>{r.company}</p>
                   <p class="font-mono text-sm text-muted">{span(r)}</p>
+                  {r.courses && <p class="mt-1 text-sm text-muted">Coursework: {r.courses.join(", ")}</p>}
                 </div>
               ))
             }

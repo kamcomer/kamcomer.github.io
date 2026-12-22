@@ -36,6 +36,8 @@ export interface Role {
   /** Detailed bullets for the resume page, shown in place of the summary */
   highlights?: string[]
   tech: string[]
+  /** Courses to list for a degree, shown in place of tech and on the resume */
+  courses?: string[]
   kind: "work" | "education"
 }
 
@@ -105,6 +107,7 @@ export const roles: Role[] = [
     end: "Present",
     summary: "Graduate study in electrical and computer engineering, started September 2026.",
     tech: [],
+    courses: ["Computer Architecture (ECE 565)", "MOS VLSI Design (ECE 559)"],
     kind: "education",
   },
   {
