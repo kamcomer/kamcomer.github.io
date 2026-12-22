@@ -1,0 +1,67 @@
+---
+/** Three-node Raft cluster, drawn with theme tokens so it follows light and dark mode */
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+const followers = [
+  { x: 10, name: "node-2" },
+  { x: 310, name: "node-3" },
+]
+---
+
+<svg
+  viewBox="0 0 520 400"
+  role="img"
+  aria-label="Three-node Raft cluster: the leader sends log entries and heartbeats to two followers, which acknowledge them"
+  class:list={["font-mono", className]}
+>
+  <defs>
+    <marker id="raft-send" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="var(--primary)"></path>
+    </marker>
+    <marker id="raft-ack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="var(--muted)"></path>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke-width="2">
+    <g stroke="var(--primary)" marker-end="url(#raft-send)">
+      <path d="M175 126 80 273"></path>
+      <path d="M345 126 440 273"></path>
+    </g>
+    <g stroke="var(--muted)" stroke-dasharray="5 5" marker-end="url(#raft-ack)">
+      <path d="M140 274 235 128"></path>
+      <path d="M380 274 285 128"></path>
+    </g>
+  </g>
+
+  <g font-size="17">
+    <g fill="var(--primary)">
+      <text x="112" y="180" text-anchor="end">append</text>
+      <text x="100" y="202" text-anchor="end">heartbeat</text>
+      <text x="408" y="180">append</text>
+      <text x="420" y="202">heartbeat</text>
+    </g>
+    <text x="260" y="222" text-anchor="middle" fill="var(--muted)">ack (term)</text>
+  </g>
+
+  <rect x="160" y="16" width="200" height="110" rx="18" fill="var(--pop)"></rect>
+  <g fill="var(--pop-ink)" text-anchor="middle" font-size="17">
+    <text x="260" y="54" font-size="23" font-weight="700">LEADER</text>
+    <text x="260" y="80">node-1</text>
+    <text x="260" y="106">write-ahead log</text>
+  </g>
+
+  {
+    followers.map((f) => (
+      <g text-anchor="middle" font-size="17">
+        <rect x={f.x} y="274" width="200" height="110" rx="18" fill="var(--bg-2)" stroke="var(--line-strong)" stroke-width="2" />
+        <text x={f.x + 100} y="312" font-size="23" font-weight="700" fill="var(--fg)">FOLLOWER</text>
+        <text x={f.x + 100} y="338" fill="var(--muted)">{f.name}</text>
+        <text x={f.x + 100} y="364" fill="var(--muted)">write-ahead log</text>
+      </g>
+    ))
+  }
+</svg>
