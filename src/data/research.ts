@@ -50,8 +50,96 @@ export const research: ResearchEntry[] = [
     summary:
       "A victim cache is a small buffer that holds lines recently evicted from a larger cache, " +
       "so a conflict miss can be served without a trip to the next level of memory.",
-    tags: ["Caches"],
-    draft: true,
+    tags: ["gem5", "C++", "Caches", "SPEC CPU"],
+    draft: false,
+    date: "Fall 2026",
+    question:
+      "A direct-mapped cache is quick and simple, but two addresses that share a slot keep " +
+      "evicting each other. Norman Jouppi's 1990 fix was a tiny buffer that catches those " +
+      "evicted lines. I built one in the gem5 simulator for Purdue's computer architecture " +
+      "course to see how much it still helps, and on which programs.",
+    diagram: `processor
+    │
+    ▼
+┌──────────────┐
+│ L1 cache     │  16 kB, direct-mapped
+└──────────────┘
+  │ evicted  ▲ hit: line
+  ▼ line     │ moves back
+┌──────────────┐
+│ victim cache │  16 or 64 lines, 1 cycle
+└──────────────┘
+    │ miss
+    ▼
+┌──────────────┐
+│ next cache   │  128 kB, 20 cycles
+└──────────────┘
+    │
+    ▼
+  memory`,
+    approach: [
+      "Wrote a new VictimCache component in C++ on top of gem5's own cache model, between the L1 caches and the original 128 kB cache.",
+      "It stores only lines evicted from L1. A hit moves the line back up, and the line it replaces takes its place in the buffer.",
+      "Added counters for inserts and swaps, then checked them against gem5's own statistics. Inserts matched L1 writebacks exactly in every run.",
+      "Ran five SPEC benchmarks for 100 million instructions each, after skipping the first billion: no victim cache, 16 lines, and 64 lines.",
+      "Repeated every victim cache run with gem5's built-in mostly-exclusive cache policy for comparison, 25 runs in total.",
+    ],
+    metrics: [
+      { value: "12.8%", label: "best speedup, on exchange2 with 64 lines" },
+      { value: "5.8%", label: "average speedup over five benchmarks with 16 lines (geometric mean)" },
+      { value: "75–87%", label: "of L1 data misses caught by 16 lines, on the three programs that benefit" },
+      { value: "1 kB", label: "of storage in the 16-line version" },
+    ],
+    tables: [
+      {
+        caption: "Speed relative to no victim cache",
+        columns: ["Benchmark", "16 lines", "64 lines"],
+        rows: [
+          ["nab", "1.113×", "1.113×"],
+          ["exchange2", "1.102×", "1.128×"],
+          ["bwaves", "1.093×", "1.093×"],
+          ["mcf", "0.996×", "0.999×"],
+          ["lbm", "0.991×", "0.991×"],
+        ],
+      },
+      {
+        caption: "L1 misses caught by the victim cache",
+        columns: ["Benchmark", "16 lines", "64 lines"],
+        rows: [
+          ["nab", "80.0%", "80.0%"],
+          ["exchange2", "75.3%", "86.0%"],
+          ["bwaves", "86.8%", "86.9%"],
+          ["mcf", "10.4%", "15.5%"],
+          ["lbm", "2.4%", "2.4%"],
+        ],
+      },
+    ],
+    findings: [
+      {
+        title: "A few lines are enough",
+        body:
+          "Sixteen lines captured nearly all of the benefit. Only exchange2 gained noticeably from " +
+          "64, which matches the original paper's finding that a few entries remove most conflict misses.",
+      },
+      {
+        title: "It can't help every program",
+        body:
+          "lbm streams through memory and most of mcf's misses go all the way to memory, so there " +
+          "is little to catch. Both ran up to 0.9% slower because each miss makes an extra stop.",
+      },
+      {
+        title: "Faster, not less traffic",
+        body:
+          "Trips to main memory didn't change. The gain comes from finding lines in one cycle that " +
+          "would otherwise take 20 cycles in the next cache.",
+      },
+      {
+        title: "gem5 already had one",
+        body:
+          "My version and gem5's mostly-exclusive policy gave identical results. In this setup the " +
+          "built-in policy already behaves like Jouppi's victim cache.",
+      },
+    ],
   },
   {
     slug: "waiting-instruction-buffer",
@@ -60,8 +148,94 @@ export const research: ResearchEntry[] = [
     summary:
       "A waiting instruction buffer (WIB) moves instructions that depend on a long cache miss " +
       "out of the issue queue, freeing the processor to keep finding work it can do.",
-    tags: ["Out-of-order execution"],
-    draft: true,
+    tags: ["gem5", "C++", "Out-of-order execution", "SPEC CPU"],
+    draft: false,
+    date: "Fall 2026",
+    question:
+      "When a load misses in the cache, everything that depends on it sits in the processor's small " +
+      "issue queue for hundreds of cycles and blocks other work. A 2002 paper by Lebeck and " +
+      "colleagues proposed moving those instructions to a larger waiting area. I built that design " +
+      "in the gem5 simulator for Purdue's computer architecture course to find out when it pays off.",
+    diagram: `new instructions
+      │
+      ▼
+┌─────────────┐  ready   ┌─────────┐
+│ issue queue │ ───────▶ │ execute │
+│ 32 entries  │          └─────────┘
+└─────────────┘
+  │ depends    ▲ data has
+  ▼ on a miss  │ arrived
+┌─────────────┐
+│ waiting     │  256 to 2,048
+│ buffer      │  entries
+└─────────────┘`,
+    approach: [
+      "Added the buffer to gem5's out-of-order processor model in C++, mostly inside the issue queue.",
+      "When a load misses, its dependents move out of the issue queue, and so do the instructions that depend on them. They return in program order once the data arrives.",
+      "Prevented a deadlock where the queue fills with instructions waiting on the buffer: the oldest instruction in the processor may push out the youngest one still waiting.",
+      "Tested four buffer sizes on five SPEC benchmarks, with the cache allowed 4, 16, or 64 misses at once.",
+      "Ran each size again with the buffer off but the same larger window, to separate the buffer's effect from the effect of a bigger processor.",
+    ],
+    metrics: [
+      { value: "2.6×", label: "best speedup, on mcf with 64 misses allowed at once" },
+      { value: "13.7%", label: "speedup on lbm with the default limit of 4 misses" },
+      { value: "32", label: "issue queue entries, unchanged in every configuration" },
+      { value: "10–40×", label: "fewer forced evictions after I changed the eviction rule" },
+    ],
+    tables: [
+      {
+        caption: "2,048-entry buffer, 4 misses at once",
+        columns: ["Benchmark", "Misses per 1,000", "Speedup", "From buffer alone"],
+        rows: [
+          ["mcf", "66.1", "1.081×", "1.052×"],
+          ["lbm", "21.2", "1.137×", "1.122×"],
+          ["bwaves", "2.5", "1.044×", "1.044×"],
+          ["nab", "0.7", "1.022×", "1.000×"],
+          ["exchange2", "0.0", "1.005×", "1.000×"],
+        ],
+      },
+      {
+        caption: "mcf when the cache allows more misses at once",
+        columns: ["Misses allowed", "Baseline IPC", "With buffer", "Speedup"],
+        rows: [
+          ["4", "0.128", "0.139", "1.08×"],
+          ["16", "0.156", "0.372", "2.38×"],
+          ["64", "0.156", "0.409", "2.62×"],
+        ],
+      },
+    ],
+    findings: [
+      {
+        title: "The bottleneck moved",
+        body:
+          "mcf misses the most but first gained only 8%. The cache could track just 4 misses at " +
+          "once and was blocked 87% of the time. Raising that limit let the buffer do its job.",
+      },
+      {
+        title: "Overlap, not avoidance",
+        body:
+          "The buffer doesn't reduce cache misses. It lets the processor work on more of them at the " +
+          "same time, and the speedup grows with how many overlap.",
+      },
+      {
+        title: "Bigger alone doesn't do it",
+        body:
+          "At the default limit, a 2,048-entry window without the buffer gained little. Most of the " +
+          "benefit arrived by 256 to 512 entries, since the buffer held 140 instructions or fewer on average.",
+      },
+      {
+        title: "The first version thrashed",
+        body:
+          "Letting every returning instruction evict another made them bounce back and forth. " +
+          "Limiting that to the oldest instruction fixed it, at a cost of 3% on mcf with the highest miss limit.",
+      },
+      {
+        title: "Limits of the model",
+        body:
+          "The buffer is idealized: it has no access delay and can pick any eligible instruction. " +
+          "Real hardware would be somewhat slower.",
+      },
+    ],
   },
   {
     slug: "carry-select-adder",
