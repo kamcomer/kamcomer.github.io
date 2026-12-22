@@ -105,7 +105,7 @@ export const roles: Role[] = [
     company: "Purdue University",
     start: "2026",
     end: "Present",
-    summary: "Graduate study in electrical and computer engineering, started September 2026.",
+    summary: "Graduate study in electrical and computer engineering, started August 2026.",
     tech: [],
     courses: ["Computer Architecture (ECE 565)", "MOS VLSI Design (ECE 559)"],
     kind: "education",
