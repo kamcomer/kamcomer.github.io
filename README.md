@@ -40,12 +40,12 @@ src/
 ├── components/
 │   ├── bold/          # Current design: hero, bento grid, journey, contact, nav
 │   ├── industrial/    # Alternate design, served at /industrial (noindex)
-│   └── shared/        # Theme toggle, ⌘K command palette
+│   └── shared/        # Theme toggle, ⌘K command palette, Raft diagram, victim cache demo
 ├── data/              # Site content (see above)
 ├── layouts/           # Base (head/SEO/theme) and Site (nav + footer + palette)
 ├── lib/github.ts      # Build-time GitHub stats
 ├── pages/             # /, /projects/[slug], /research/[slug], /resume, /industrial, 404
-├── scripts/           # Flow-field canvas used by the industrial hero
+├── scripts/           # Flow-field canvas (industrial hero), victim cache simulation
 └── styles/global.css  # Theme tokens (light/dark) and Tailwind setup
 ```
 
