@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro"
 import { Image } from "astro:assets"
-import RaftCluster from "../../components/shared/RaftCluster.astro"
+import RaftDemo from "../../components/shared/RaftDemo.astro"
 import Site from "../../layouts/Site.astro"
 import { links, projects } from "../../data/profile"
 import type { Project } from "../../data/profile"
@@ -99,11 +99,11 @@ const isGif = project.image?.format === "gif"
 
     {
       project.visual === "raft" && (
-        <figure class="reveal mt-4 px-4 md:px-8">
-          <div class="mx-auto flex max-w-7xl justify-center rounded-3xl border border-line bg-bg-3 p-4 md:p-12">
-            <RaftCluster class="w-full max-w-2xl" />
+        <section aria-label="Interactive leader election" class="reveal mt-4 px-4 md:px-8">
+          <div class="mx-auto max-w-7xl rounded-3xl border border-line bg-bg-3 p-4 md:p-12">
+            <RaftDemo />
           </div>
-        </figure>
+        </section>
       )
     }
 
