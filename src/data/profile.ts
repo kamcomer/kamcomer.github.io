@@ -41,6 +41,13 @@ export interface Role {
   kind: "work" | "education"
 }
 
+export interface Result {
+  value: string
+  label: string
+  source: string
+  href: string
+}
+
 export const profile: Profile = {
   name: "Kameron Comer",
   role: "Software Engineer",
@@ -71,6 +78,9 @@ export const links = {
   linkedin: `https://www.linkedin.com/in/${social.linkedin}`,
   email: `mailto:${social.email}`,
 }
+
+/** What public/resume.pdf is called once downloaded */
+export const resumeFile = "Kameron-Comer-Resume.pdf"
 
 export const skillGroups: SkillGroup[] = [
   {
@@ -182,4 +192,27 @@ export const roles: Role[] = [
   },
 ]
 
-export const yearsShipping = new Date().getFullYear() - 2020
+/** Fixed to the Gentex and Synfinii dates above, so it can't drift; update it with the next role */
+export const experience = { years: 5, span: "2020–2025" }
+
+/** Headline results for the strip under the hero. Each one is backed up at `href` */
+export const results: Result[] = [
+  {
+    value: "60%",
+    label: "shorter release regression cycles, from the CI/CD and PR preview setup I owned",
+    source: "Synfinii",
+    href: "/resume/",
+  },
+  {
+    value: "1M+",
+    label: "test case results hosted by an internal test system I supported",
+    source: "Gentex",
+    href: "/resume/",
+  },
+  {
+    value: "2.6×",
+    label: "best-case speedup in a simulated processor (mcf benchmark, 64 cache misses allowed at once)",
+    source: "Purdue research",
+    href: "/research/waiting-instruction-buffer/",
+  },
+]

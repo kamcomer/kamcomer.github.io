@@ -1,5 +1,5 @@
 ---
-import { links, profile, skillGroups } from "../../data/profile"
+import { links, profile, resumeFile, skillGroups } from "../../data/profile"
 
 const [first, last] = profile.name.split(" ")
 const marquee = skillGroups.flatMap((g) => g.skills)
@@ -46,6 +46,13 @@ const marquee = skillGroups.flatMap((g) => g.skills)
             class="rounded-full bg-fg px-6 py-3 font-semibold text-bg transition-transform hover:scale-105"
           >
             See my work ↓
+          </a>
+          <a
+            href="/resume.pdf"
+            download={resumeFile}
+            class="rounded-full bg-pop px-6 py-3 font-semibold text-pop-ink transition-transform hover:scale-105"
+          >
+            Resume PDF ↓
           </a>
           <a
             href={links.github}

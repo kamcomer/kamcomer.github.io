@@ -1,12 +1,12 @@
 ---
-import { links, profile, yearsShipping } from "../../data/profile"
+import { experience, links, profile } from "../../data/profile"
 import { getGithubStats } from "../../lib/github"
 
 const stats = await getGithubStats()
 const topLangs = stats.languages.slice(0, 3).map((l) => l.name)
 
 const readouts = [
-  { label: "years shipping", value: `${yearsShipping}+` },
+  { label: "engineering roles", value: experience.span },
   { label: "public repos", value: stats.publicRepos ? String(stats.publicRepos) : "20+" },
   { label: "top languages", value: topLangs.length ? topLangs.join(" · ") : "Python · C · TS" },
   { label: "based in", value: profile.location },

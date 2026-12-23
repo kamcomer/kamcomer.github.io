@@ -1,0 +1,24 @@
+---
+import { results } from "../../data/profile"
+---
+
+<section aria-label="Results" class="px-4 pt-20 md:px-8 md:pt-28">
+  <ul class="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+    {
+      results.map((r) => (
+        <li>
+          <a
+            href={r.href}
+            class="flex h-full flex-col rounded-3xl border border-line bg-bg-3 p-6 transition-colors hover:border-fg md:p-8"
+          >
+            <span class="font-display text-6xl leading-none font-bold tracking-tighter md:text-7xl">
+              {r.value}
+            </span>
+            <span class="mt-4 mb-6 text-muted">{r.label}</span>
+            <span class="mt-auto text-sm font-semibold">{r.source} →</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
