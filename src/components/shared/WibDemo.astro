@@ -1,0 +1,414 @@
+---
+/** Interactive waiting instruction buffer: two processors run the same program, one with a buffer */
+import { BUFFER_SPOTS, QUEUE_SPOTS } from "../../scripts/wibSim"
+
+const scenarios = [
+  { key: "many", label: "Many fetches at once" },
+  { key: "one", label: "One fetch at a time" },
+  { key: "rare", label: "Rarely needs memory" },
+]
+const machines = [
+  { key: "without", label: "No buffer", color: "bg-line-strong" },
+  { key: "with", label: "With a buffer", color: "bg-pop" },
+]
+const MOST_FETCHES = 4
+const cell = "rounded-lg border border-dashed border-line-strong"
+const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
+---
+
+<noscript>
+  <style is:inline>
+    [data-wib-demo] {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<section data-wib-demo class="mb-16 border-y border-line bg-bg-2 px-4 py-16 md:px-8 md:py-24">
+  <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+    <div>
+      <h2 class="font-display text-4xl font-bold tracking-tight md:text-5xl">Watch the line keep moving</h2>
+      <p class="mt-4 text-lg">
+        A processor picks its next job from a short list called the issue queue. Fetching data from
+        memory is slow, and jobs that need that data clog the list while they wait. The buffer gives
+        them somewhere else to wait, so other work can get through.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="What to simulate">
+        {
+          scenarios.map((s, i) => (
+            <button
+              type="button"
+              data-scenario={s.key}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class:list={[
+                button,
+                "border border-line-strong hover:border-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg",
+              ]}
+            >
+              {s.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div class="grid grid-cols-2 gap-2 sm:gap-4">
+        {
+          machines.map((m) => (
+            <div data-machine={m.key} class="min-w-0 rounded-3xl border border-line bg-bg p-3 sm:p-5">
+              <h3 class="font-semibold">{m.label}</h3>
+              <p data-status class="mt-1 text-sm data-stuck:font-semibold data-stuck:text-secondary" />
+
+              <h4 class="mt-4 text-sm">Issue queue</h4>
+              <div class="mt-1.5 grid grid-cols-2 gap-1.5">
+                {Array.from({ length: QUEUE_SPOTS }, () => <div data-queue class:list={[cell, "h-10"]} />)}
+              </div>
+
+              <h4 class="mt-4 text-sm">Fetching from memory</h4>
+              <div class="mt-1.5 grid grid-cols-4 gap-1.5">
+                {Array.from({ length: MOST_FETCHES }, () => <div data-fetch class:list={[cell, "h-10"]} />)}
+              </div>
+
+              <h4 class="mt-4 text-sm">Waiting buffer</h4>
+              {m.key === "with" ? (
+                <div class="mt-1.5 grid grid-cols-3 gap-1.5">
+                  {Array.from({ length: BUFFER_SPOTS }, () => <div data-buffer class:list={[cell, "h-8"]} />)}
+                </div>
+              ) : (
+                <p class="mt-1.5 grid h-[9.125rem] place-items-center rounded-lg border border-line text-sm">
+                  None
+                </p>
+              )}
+
+              <p data-finished class="mt-4 text-sm font-semibold tabular-nums" />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" data-play class:list={[button, "bg-pop text-pop-ink"]}>Play</button>
+        <button type="button" data-next class:list={[button, "border border-line-strong hover:border-fg disabled:opacity-50"]}>
+          One step
+        </button>
+        <button type="button" data-reset class:list={[button, "border border-line-strong hover:border-fg"]}>
+          Start over
+        </button>
+      </div>
+
+      <p data-message role="status" class="mt-4 min-h-34 text-lg sm:min-h-21"></p>
+    </div>
+
+    <div class="lg:col-start-1 lg:row-start-2">
+      <h3 class="font-semibold">Time taken</h3>
+      <dl class="mt-4 space-y-4">
+        {
+          machines.map((m) => (
+            <div>
+              <div class="flex justify-between gap-4">
+                <dt>{m.label}</dt>
+                <dd data-total={m.key} class="font-semibold tabular-nums" />
+              </div>
+              <div class="mt-2 h-4 rounded-full bg-bg" aria-hidden="true">
+                <div data-bar={m.key} class:list={["h-full w-0 rounded-full transition-[width] duration-300", m.color]} />
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+      <h3 class="mt-8 font-semibold">In my tests</h3>
+      <p data-result class="mt-2 min-h-28 sm:min-h-21"></p>
+      <h3 class="mt-6 font-semibold">Reading the tiles</h3>
+      <ul class="mt-2 space-y-1">
+        <li><strong>Get A</strong> fetches a piece of data, A, from memory.</li>
+        <li><strong>Use A</strong> can't run until A arrives.</li>
+        <li><strong>Other</strong> needs nothing and can run right away.</li>
+      </ul>
+      <p class="mt-6 text-sm">
+        This is a scaled-down model, so its times won't match my results. The processor I simulated has
+        a 32-entry queue, a buffer of 256 to 2,048 entries, and a 400-cycle trip to memory. Here, both
+        processors can look equally far ahead. The speedups in my tests are against a processor with a
+        smaller window, 128 instructions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { WibSim } from "../../scripts/wibSim"
+  import type { Instruction } from "../../scripts/wibSim"
+
+  const STEP_MS = 400
+  const MOVE_MS = 320
+
+  interface Scenario {
+    program: string
+    fetchLimit: number
+    /** What to say once this many steps have passed */
+    notes: [step: number, text: string][]
+    ending: string
+    result: string
+  }
+
+  const HEAVY = "Guuu.".repeat(8)
+  const scenarios: Record<string, Scenario> = {
+    many: {
+      program: HEAVY,
+      fetchLimit: 4,
+      notes: [
+        [1, "Both processors start fetching A, which takes a while."],
+        [3, "On the left, jobs that need A fill the queue, and nothing else can get in. On the right, they step aside into the buffer."],
+        [13, "With room in its queue, the processor on the right finds more data to fetch while it is still waiting. The trips to memory overlap."],
+      ],
+      ending: "The buffer didn't avoid any trips to memory. It let them happen at the same time.",
+      result:
+        "The benchmark mcf waits on memory constantly. With the cache allowed 64 misses at once, the buffer made it 2.6 times as fast.",
+    },
+    one: {
+      program: HEAVY,
+      fetchLimit: 1,
+      notes: [
+        [1, "This time, only one trip to memory can be under way at once. On the right, jobs that need A still step aside into the buffer."],
+        [12, "But the next fetch can't start until the current one is back. The jobs behind it fill the queue, and both processors get stuck."],
+      ],
+      ending: "The buffer made room, but memory couldn't keep up, so there was little to gain.",
+      result:
+        "This is what I ran into first. At the default limit of 4 misses at once, the buffer made mcf only 8% faster. Raising the limit is what unlocked the 2.6 times speedup.",
+    },
+    rare: {
+      program: `${".".repeat(14)}Gu${".".repeat(24)}`,
+      fetchLimit: 4,
+      notes: [
+        [1, "This program hardly ever needs memory, so jobs flow straight through the queue."],
+        [9, "One fetch leaves one job waiting. That isn't enough to clog the queue."],
+      ],
+      ending: "With so little waiting, the buffer has nothing to fix.",
+      result:
+        "The benchmark nab rarely misses in the cache. It ran 2% faster, and all of that came from the larger window around the buffer, not the buffer itself.",
+    },
+  }
+
+  const label = (i: Instruction) =>
+    i.kind === "get" ? `Get ${i.data}` : i.kind === "use" ? `Use ${i.data}` : "Other"
+
+  const look = {
+    get: "bg-primary text-bg",
+    use: "border border-fg bg-bg-3 text-fg",
+    other: "bg-fg text-bg",
+  }
+
+  function makeTile(i: Instruction, text = label(i)) {
+    const el = document.createElement("div")
+    el.className = `relative grid h-full place-items-center overflow-hidden rounded-lg text-xs font-semibold whitespace-nowrap max-[359px]:text-[0.625rem] sm:text-sm ${look[i.kind]}`
+    el.textContent = text
+    return el
+  }
+
+  /** Draws one processor, keeping each instruction in the same spot until it moves on */
+  class MachineView {
+    private zones: Record<"queue" | "fetch" | "buffer", { cells: HTMLElement[]; held: (number | null)[] }>
+    private status: HTMLElement
+    private finished: HTMLElement
+    /** The tile on screen for each instruction, by id */
+    private tiles = new Map<number, HTMLElement>()
+
+    constructor(
+      private root: HTMLElement,
+      private reducedMotion: MediaQueryList,
+    ) {
+      const zone = (name: string) => {
+        const cells = [...root.querySelectorAll<HTMLElement>(`[data-${name}]`)]
+        return { cells, held: cells.map(() => null) }
+      }
+      this.zones = { queue: zone("queue"), fetch: zone("fetch"), buffer: zone("buffer") }
+      this.status = root.querySelector("[data-status]")!
+      this.finished = root.querySelector("[data-finished]")!
+    }
+
+    draw(sim: WibSim, animate: boolean) {
+      const move = animate && !this.reducedMotion.matches
+      const before = new Map([...this.tiles].map(([id, el]) => [id, el.getBoundingClientRect()]))
+      const old = this.tiles
+      this.tiles = new Map()
+
+      this.zones.fetch.cells.forEach((cell, i) => cell.classList.toggle("invisible", i >= sim.fetchLimit))
+      this.fill("queue", sim.queued)
+      this.fill("buffer", sim.buffered)
+      this.fill("fetch", sim.fetching)
+
+      if (move) {
+        for (const [id, el] of this.tiles) this.slide(el, before.get(id))
+        for (const [id, el] of old) {
+          if (sim.program[id].state === "done") this.leave(el, before.get(id)!)
+        }
+      }
+
+      const stuck = sim.stuck && !sim.done
+      this.status.toggleAttribute("data-stuck", stuck)
+      this.status.textContent = sim.done ? "Done" : stuck ? "Stuck waiting" : sim.steps ? "Working" : "Ready"
+      this.finished.textContent = `${sim.finished} of ${sim.program.length} done`
+    }
+
+    private fill(name: "queue" | "fetch" | "buffer", items: Instruction[]) {
+      const { cells, held } = this.zones[name]
+      const ids = new Set(items.map((i) => i.id))
+      held.forEach((id, n) => {
+        if (id !== null && !ids.has(id)) held[n] = null
+      })
+      for (const i of items) if (!held.includes(i.id)) held[held.indexOf(null)] = i.id
+      cells.forEach((cell, n) => {
+        const item = items.find((i) => i.id === held[n])
+        if (!item) return cell.replaceChildren()
+        const el = makeTile(item, name === "fetch" ? item.data : undefined)
+        cell.replaceChildren(el)
+        this.tiles.set(item.id, el)
+      })
+    }
+
+    private slide(el: HTMLElement, from?: DOMRect) {
+      const to = el.getBoundingClientRect()
+      if (!from) {
+        el.animate([{ transform: "translateY(-60%)", opacity: 0 }, { transform: "none", opacity: 1 }], {
+          duration: MOVE_MS,
+          easing: "ease-out",
+        })
+        return
+      }
+      const x = from.left - to.left
+      const y = from.top - to.top
+      if (!x && !y) return
+      el.style.zIndex = "10"
+      el.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }], {
+        duration: MOVE_MS,
+        easing: "ease-in-out",
+      }).onfinish = () => (el.style.zIndex = "")
+    }
+
+    /** Let a finished instruction fade out where it was */
+    private leave(el: HTMLElement, from: DOMRect) {
+      const box = this.root.getBoundingClientRect()
+      el.setAttribute("aria-hidden", "true")
+      el.classList.replace("relative", "absolute")
+      Object.assign(el.style, {
+        left: `${from.left - box.left - this.root.clientLeft}px`,
+        top: `${from.top - box.top - this.root.clientTop}px`,
+        width: `${from.width}px`,
+        height: `${from.height}px`,
+      })
+      this.root.classList.add("relative")
+      this.root.append(el)
+      el.animate([{ opacity: 1 }, { transform: "scale(0.6)", opacity: 0 }], {
+        duration: MOVE_MS,
+        easing: "ease-in",
+      }).onfinish = () => el.remove()
+    }
+  }
+
+  function start(root: HTMLElement) {
+    const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-scenario]")]
+    const message = find("[data-message]")
+    const play = find<HTMLButtonElement>("[data-play]")
+    const next = find<HTMLButtonElement>("[data-next]")
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
+    const keys = ["without", "with"] as const
+    const views = {
+      without: new MachineView(find("[data-machine=without]"), reducedMotion),
+      with: new MachineView(find("[data-machine=with]"), reducedMotion),
+    }
+
+    let scenario = scenarios.many
+    let sims: Record<(typeof keys)[number], WibSim>
+    /** Steps the slower processor will take, so the bars can grow at a steady pace */
+    let longest = 1
+    let timer: number | undefined
+
+    const create = (hasBuffer: boolean) => new WibSim(scenario.program, hasBuffer, scenario.fetchLimit)
+    const finished = () => keys.every((k) => sims[k].done)
+
+    function say(text: string) {
+      if (message.textContent !== text) message.textContent = text
+    }
+
+    function draw(animate: boolean) {
+      for (const k of keys) {
+        views[k].draw(sims[k], animate)
+        find(`[data-total=${k}]`).textContent = `${sims[k].steps} steps`
+        find(`[data-bar=${k}]`).style.width = `${(100 * sims[k].steps) / longest}%`
+      }
+    }
+
+    function summary() {
+      const ratio = sims.without.steps / sims.with.steps
+      const speed =
+        ratio < 1.005
+          ? "Both took the same time."
+          : ratio < 1.5
+            ? `The buffer finished ${Math.round((ratio - 1) * 100)}% faster.`
+            : `The buffer finished ${ratio.toFixed(1)} times as fast.`
+      return `${speed} ${scenario.ending}`
+    }
+
+    function step() {
+      for (const k of keys) sims[k].step()
+      draw(true)
+      const note = scenario.notes.findLast(([at]) => sims.without.steps >= at)
+      if (finished()) {
+        stop()
+        play.textContent = "Play again"
+        next.disabled = true
+        say(summary())
+      } else if (sims.with.done) {
+        say("The processor with the buffer is done. The other one is still working through the same list.")
+      } else if (note) {
+        say(note[1])
+      }
+    }
+
+    function stop() {
+      clearInterval(timer)
+      timer = undefined
+      if (!finished()) play.textContent = "Play"
+    }
+
+    function reset() {
+      sims = { without: create(false), with: create(true) }
+      stop()
+      const trial = create(false)
+      while (!trial.done) trial.step()
+      longest = trial.steps
+      next.disabled = false
+      find("[data-result]").textContent = scenario.result
+      say(`Both processors get the same ${trial.program.length} jobs. Press Play to race them.`)
+      draw(false)
+    }
+
+    play.addEventListener("click", () => {
+      if (timer !== undefined) return stop()
+      if (finished()) reset()
+      play.textContent = "Pause"
+      step()
+      timer = window.setInterval(step, STEP_MS)
+    })
+    next.addEventListener("click", () => {
+      stop()
+      step()
+    })
+    find("[data-reset]").addEventListener("click", reset)
+    for (const el of buttons) {
+      el.addEventListener("click", () => {
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === el))
+        scenario = scenarios[el.dataset.scenario!]
+        reset()
+      })
+    }
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) stop()
+    }).observe(root)
+
+    reset()
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-wib-demo]").forEach(start)
+</script>
