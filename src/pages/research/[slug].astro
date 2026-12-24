@@ -4,6 +4,7 @@ import Placeholder from "../../components/shared/Placeholder.astro"
 import Site from "../../layouts/Site.astro"
 import { research } from "../../data/research"
 import type { ResearchEntry } from "../../data/research"
+import WibDemo from "../../components/shared/WibDemo.astro"
 
 export const getStaticPaths = (() =>
   research.map((entry, i) => ({
@@ -61,6 +62,7 @@ const heading = "font-display text-4xl font-bold tracking-tight md:text-5xl"
         </div>
       </div>
     </header>
+    {entry.slug === "waiting-instruction-buffer" && <WibDemo />}
 
     <section class="px-4 pt-8 pb-24 md:px-8">
       <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.4fr]">
