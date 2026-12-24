@@ -6,7 +6,7 @@ const items = [
   { href: "/#work", label: "Work" },
   { href: "/#research", label: "Research" },
   { href: "/#journey", label: "Journey" },
-  { href: "/resume/", label: "Resume" },
+  { href: "/resume/", label: "Resume", onPhones: true },
 ]
 ---
 
@@ -17,7 +17,7 @@ const items = [
     <a href="/" class="mr-auto font-display text-lg font-bold tracking-tight">KC.</a>
     {
       items.map((item) => (
-        <a href={item.href} class="hidden rounded-full px-4 py-2 text-sm hover:bg-bg-2 sm:block">
+        <a href={item.href} class:list={["rounded-full px-2 py-2 text-sm hover:bg-bg-2 sm:px-4", !item.onPhones && "hidden sm:block"]}>
           {item.label}
         </a>
       ))
@@ -43,7 +43,7 @@ const items = [
     <ThemeToggle class="rounded-full hover:bg-bg-2" />
     <a
       href={links.email}
-      class="rounded-full bg-pop px-4 py-2 text-sm font-semibold text-pop-ink transition-transform hover:scale-105"
+      class="rounded-full bg-pop px-3 py-2 text-sm whitespace-nowrap sm:px-4 font-semibold text-pop-ink transition-transform hover:scale-105"
     >
       Let's talk
     </a>

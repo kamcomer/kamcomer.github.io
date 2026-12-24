@@ -1,6 +1,6 @@
 ---
 import RaftCluster from "../shared/RaftCluster.astro"
-import { links, projects, sideProjects, yearsShipping } from "../../data/profile"
+import { experience, links, projects, sideProjects } from "../../data/profile"
 import { getGithubStats } from "../../lib/github"
 
 const [kv, http, movies] = projects
@@ -39,9 +39,9 @@ const tile = "reveal group relative overflow-hidden rounded-3xl border border-li
 
       <!-- Stat -->
       <div class:list={[tile, "flex flex-col justify-between bg-pop p-6 text-pop-ink md:col-span-2"]}>
-        <span class="text-sm font-semibold">Shipping software since 2020</span>
+        <span class="text-sm font-semibold">In engineering roles, {experience.span}</span>
         <span class="font-display text-8xl leading-none font-bold tracking-tighter">
-          {yearsShipping}+
+          {experience.years}
         </span>
         <span class="text-sm">years across automotive, embedded & platform teams</span>
       </div>

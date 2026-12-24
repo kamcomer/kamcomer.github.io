@@ -2,9 +2,9 @@
 import { existsSync } from "node:fs"
 import { join } from "node:path"
 import Site from "../layouts/Site.astro"
-import { links, profile, projects, roles, skillGroups, social } from "../data/profile"
+import { links, profile, projects, resumeFile, roles, skillGroups, social } from "../data/profile"
 
-// Drop a resume.pdf into public/ and the download button switches over automatically
+// Made from this page by `npm run assets`; without it the button falls back to browser print
 const hasPdf = existsSync(join(process.cwd(), "public", "resume.pdf"))
 const work = roles.filter((r) => r.kind === "work")
 const education = roles.filter((r) => r.kind === "education")
@@ -20,7 +20,7 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
           hasPdf ? (
             <a
               href="/resume.pdf"
-              download
+              download={resumeFile}
               class="rounded-full bg-pop px-6 py-3 font-semibold text-pop-ink transition-transform hover:scale-105"
             >
               Download PDF ↓
@@ -82,7 +82,7 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
               projects.map((p) => (
                 <li class="break-inside-avoid">
                   <h3 class="font-display text-lg font-bold">
-                    <a href={`/projects/${p.slug}/`} class="hover:underline">{p.title}</a>
+                    <a href={new URL(`/projects/${p.slug}/`, Astro.site)} class="hover:underline">{p.title}</a>
                     <span class="ml-2 font-mono text-xs font-normal text-muted">
                       github.com/{social.github}/{p.repo}
                     </span>

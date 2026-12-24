@@ -27,8 +27,9 @@ Nearly everything on the site comes from three files:
 - **Research drafts:** a research page shows a "Coming soon" box for each write-up field that is
   missing. Fill the fields in, then set `draft: false` to drop the "Write-up in progress" label
   and let search engines list the page. Reports go in `public/reports/`.
-- **Resume PDF:** drop a file at `public/resume.pdf` and the resume page's button switches
-  from "Save as PDF" (browser print) to a direct download.
+- **Resume PDF and link preview image:** `public/resume.pdf` is printed from the `/resume` page and
+  `public/og-image.png` from `scripts/og-image.html`. Neither updates by itself: after changing
+  the resume content or your role, run `npm run assets` (needs Chrome) and commit the results.
 - **GitHub stats** (repo count, languages) are fetched at build time by `src/lib/github.ts`.
   If GitHub is unreachable the build still succeeds with fallback values. Set `GITHUB_TOKEN`
   to avoid anonymous rate limits.

@@ -1,5 +1,6 @@
 export { projects, sideProjects } from "./projects"
 export type { Project, SideProject } from "./projects"
+import type { Metric } from "./projects"
 
 export interface Profile {
   name: string
@@ -35,6 +36,8 @@ export interface Role {
   summary: string
   /** Detailed bullets for the resume page, shown in place of the summary */
   highlights?: string[]
+  /** Headline number shown on the home page card */
+  result?: Metric
   tech: string[]
   /** Courses to list for a degree, shown in place of tech and on the resume */
   courses?: string[]
@@ -71,6 +74,9 @@ export const links = {
   linkedin: `https://www.linkedin.com/in/${social.linkedin}`,
   email: `mailto:${social.email}`,
 }
+
+/** What public/resume.pdf is called once downloaded */
+export const resumeFile = "Kameron-Comer-Resume.pdf"
 
 export const skillGroups: SkillGroup[] = [
   {
@@ -126,6 +132,10 @@ export const roles: Role[] = [
       "Orchestrated thousands of automated test runs across isolated customer environments and authored reusable Python libraries adopted across multiple teams.",
       "Used FastAPI for REST API design and pandas and NumPy for internal data processing workflows while leading code reviews and maintaining documentation.",
     ],
+    result: {
+      value: "60%",
+      label: "shorter release regression cycles, from the CI/CD and PR preview setup I owned",
+    },
     tech: ["Python", "FastAPI", "Docker Compose", "MS SQL", "Jenkins"],
     kind: "work",
   },
@@ -145,6 +155,7 @@ export const roles: Role[] = [
       "Worked within ISO 26262-compliant automotive programs while maintaining and extending an internal PHP and Kubernetes-backed test tracking service.",
       "Supported a system hosting more than one million test case results and improved classification of safety and cybersecurity requirements for release decisions.",
     ],
+    result: { value: "1M+", label: "test case results hosted by an internal test system I supported" },
     tech: ["C", "HIL", "CAN", "LIN", "SPI", "I2C", "Kubernetes"],
     kind: "work",
   },
@@ -182,4 +193,5 @@ export const roles: Role[] = [
   },
 ]
 
-export const yearsShipping = new Date().getFullYear() - 2020
+/** Fixed to the Gentex and Synfinii dates above, so it can't drift; update it with the next role */
+export const experience = { years: 5, span: "2020–2025" }
