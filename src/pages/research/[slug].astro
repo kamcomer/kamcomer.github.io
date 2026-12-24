@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro"
 import Placeholder from "../../components/shared/Placeholder.astro"
+import VictimCacheDemo from "../../components/shared/VictimCacheDemo.astro"
 import Site from "../../layouts/Site.astro"
 import { research } from "../../data/research"
 import type { ResearchEntry } from "../../data/research"
@@ -64,7 +65,9 @@ const heading = "font-display text-4xl font-bold tracking-tight md:text-5xl"
     </header>
     {entry.slug === "waiting-instruction-buffer" && <WibDemo />}
 
-    <section class="px-4 pt-8 pb-24 md:px-8">
+    {entry.slug === "victim-cache" && <VictimCacheDemo />}
+
+    <section class:list={["px-4 pb-24 md:px-8", entry.slug === "victim-cache" ? "pt-24" : "pt-8"]}>
       <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div class="reveal">
           <h2 class={heading}>The question</h2>
