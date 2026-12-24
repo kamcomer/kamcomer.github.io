@@ -1,0 +1,255 @@
+---
+/** Interactive version of RaftCluster: knock out a node and watch the rest elect a leader */
+import RaftCluster from "./RaftCluster.astro"
+
+const nodes = [
+  { name: "node-1", role: "leader", place: "top-0 left-[33%]" },
+  { name: "node-2", role: "follower", place: "bottom-0 left-0" },
+  { name: "node-3", role: "follower", place: "right-0 bottom-0" },
+]
+---
+
+<noscript>
+  <style is:inline>
+    [data-raft-demo] {
+      display: none !important;
+    }
+  </style>
+  <RaftCluster class="mx-auto w-full max-w-2xl" />
+</noscript>
+
+<div data-raft-demo class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+  <div class="lg:col-start-2 lg:row-start-1">
+    <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Knock out the leader</h2>
+    <p class="mt-3 text-muted">
+      Three servers keep copies of the same data, and one of them leads. Click the leader to crash it,
+      and the other two will elect a replacement.
+    </p>
+  </div>
+
+  <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+    <div data-stage class="relative mx-auto aspect-square w-full max-w-2xl font-mono sm:aspect-[13/10] lg:aspect-square xl:aspect-[13/10]">
+      <svg class="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M50 18 17 82H83Z"
+          fill="none"
+          stroke="var(--line-strong)"
+          stroke-width="2"
+          stroke-dasharray="5 5"
+          vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <div data-messages class="absolute inset-0" aria-hidden="true"></div>
+      {
+        nodes.map((n) => (
+          <button
+            type="button"
+            data-node={n.name}
+            data-role={n.role}
+            class:list={[
+              "group absolute flex h-[36%] w-[34%] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-center text-xs leading-tight transition-colors sm:gap-1 sm:text-base sm:leading-normal",
+              "border-line-strong bg-bg-2 hover:border-fg",
+              "data-[role=leader]:border-pop data-[role=leader]:bg-pop data-[role=leader]:text-pop-ink data-[role=leader]:hover:border-fg",
+              "data-[role=candidate]:border-primary",
+              "data-[role=down]:border-dashed data-[role=down]:bg-bg data-[role=down]:text-muted",
+              n.place,
+            ]}
+          >
+            <span data-label class="text-sm font-bold uppercase sm:text-xl">
+              {n.role}
+            </span>
+            <span>{n.name}</span>
+            <span data-term>term 1</span>
+            <span
+              class="h-1.5 w-3/5 overflow-hidden rounded-full bg-line group-data-[role=down]:invisible group-data-[role=leader]:invisible motion-reduce:invisible"
+              aria-hidden="true"
+            >
+              <span data-timer class="block h-full origin-left bg-primary" />
+            </span>
+            <span data-action class="font-sans font-semibold underline underline-offset-4">
+              Knock out
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:col-start-2 lg:row-start-2">
+    <div class="flex items-center justify-between gap-4">
+      <h3 class="font-semibold">What's happening</h3>
+      <button
+        type="button"
+        data-pause
+        class="rounded-full border border-line-strong px-4 py-1.5 text-sm font-semibold hover:border-fg"
+      >
+        Pause
+      </button>
+    </div>
+    <ol
+      data-log
+      role="log"
+      aria-label="Cluster events, newest first"
+      class="mt-4 h-64 space-y-3 overflow-hidden *:first:font-bold"
+    >
+      <li>node-1 is the leader. Its heartbeats tell the other two that it's still up.</li>
+    </ol>
+    <p class="mt-4 border-t border-line pt-4">
+      The bar on a follower is its election timer. Every heartbeat refills it, and if it empties, that
+      node runs for leader. This is a simplified simulation, slowed down so you can follow it. The
+      project itself runs in Python.
+    </p>
+  </div>
+</div>
+
+<script>
+  import { LATENCY, RaftSim } from "../../scripts/raftSim"
+  import type { MessageKind } from "../../scripts/raftSim"
+
+  const labels: Record<MessageKind, string> = {
+    heartbeat: "heartbeat",
+    ack: "ack",
+    "vote-request": "vote for me?",
+    "vote-yes": "yes",
+    "vote-no": "no",
+  }
+  const colors: Record<MessageKind, string> = {
+    heartbeat: "bg-bg text-primary border-primary",
+    ack: "bg-bg text-muted border-line-strong",
+    "vote-request": "bg-primary text-bg border-primary",
+    "vote-yes": "bg-ok text-bg border-ok",
+    "vote-no": "bg-bg text-fg border-fg",
+  }
+
+  function setText(el: Element, text: string) {
+    if (el.textContent !== text) el.textContent = text
+  }
+
+  function start(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!
+    const layer = root.querySelector<HTMLElement>("[data-messages]")!
+    const log = root.querySelector<HTMLElement>("[data-log]")!
+    const pause = root.querySelector<HTMLButtonElement>("[data-pause]")!
+    const cards = [...root.querySelectorAll<HTMLButtonElement>("[data-node]")].map((el) => ({
+      el,
+      label: el.querySelector("[data-label]")!,
+      term: el.querySelector("[data-term]")!,
+      timer: el.querySelector<HTMLElement>("[data-timer]")!,
+      action: el.querySelector("[data-action]")!,
+    }))
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
+
+    // Drop the oldest entries that don't fit, so no line is ever cut off
+    function trimLog() {
+      while (log.children.length > 1 && log.scrollHeight > log.clientHeight) log.lastElementChild!.remove()
+    }
+    new ResizeObserver(trimLog).observe(log)
+
+    const sim = new RaftSim(
+      cards.map((c) => c.el.dataset.node!),
+      (text) => {
+        const li = document.createElement("li")
+        li.textContent = text
+        log.prepend(li)
+        trimLog()
+      },
+    )
+
+    const pills = new Map<number, HTMLElement>()
+
+    function drawMessages() {
+      const live = new Set<number>()
+      for (const m of sim.messages) {
+        const routine = m.kind === "heartbeat" || m.kind === "ack"
+        // With reduced motion, only votes show, and they sit still halfway along the line
+        if (reducedMotion.matches && routine) continue
+        live.add(m.id)
+
+        let pill = pills.get(m.id)
+        if (!pill) {
+          pill = document.createElement("span")
+          pill.className = `absolute top-0 left-0 rounded-full border px-1.5 py-0.5 text-[10px] leading-tight font-semibold whitespace-nowrap sm:px-2 sm:text-xs ${colors[m.kind]}`
+          pill.textContent = labels[m.kind]
+          layer.append(pill)
+          pills.set(m.id, pill)
+        }
+
+        const a = cards[m.from].el
+        const b = cards[m.to].el
+        const ax = a.offsetLeft + a.offsetWidth / 2
+        const ay = a.offsetTop + a.offsetHeight / 2
+        const dx = b.offsetLeft + b.offsetWidth / 2 - ax
+        const dy = b.offsetTop + b.offsetHeight / 2 - ay
+        // Travel between the card edges, not the centers, so the whole trip is visible
+        const edge = Math.min(
+          dx ? a.offsetWidth / 2 / Math.abs(dx) : Infinity,
+          dy ? a.offsetHeight / 2 / Math.abs(dy) : Infinity,
+        )
+        const progress = reducedMotion.matches ? 0.5 : (sim.now - m.sentAt) / LATENCY
+        const t = edge + (1 - 2 * edge) * progress
+        pill.style.transform = `translate(${ax + dx * t}px, ${ay + dy * t}px) translate(-50%, -50%)`
+      }
+      for (const [id, pill] of pills) {
+        if (live.has(id)) continue
+        pill.remove()
+        pills.delete(id)
+      }
+    }
+
+    function draw() {
+      sim.nodes.forEach((n, i) => {
+        const card = cards[i]
+        if (card.el.dataset.role !== n.role) card.el.dataset.role = n.role
+        setText(card.label, n.role)
+        setText(card.term, `term ${n.term}`)
+        setText(card.action, n.role === "down" ? "Bring back" : "Knock out")
+        card.timer.style.transform = `scaleX(${sim.timerLeft(i)})`
+      })
+      drawMessages()
+    }
+
+    let paused = false
+    let visible = false
+    let frame = 0
+    let last = 0
+
+    function loop(time: number) {
+      // Cap the step so a stalled tab doesn't skip ahead through an election
+      sim.tick(Math.min(time - last, 50))
+      last = time
+      draw()
+      frame = requestAnimationFrame(loop)
+    }
+
+    function update() {
+      const run = visible && !paused
+      if (run && !frame) {
+        last = performance.now()
+        frame = requestAnimationFrame(loop)
+      } else if (!run && frame) {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+    }
+
+    function setPaused(value: boolean) {
+      paused = value
+      pause.textContent = paused ? "Resume" : "Pause"
+      update()
+    }
+
+    cards.forEach((card, i) => {
+      card.el.addEventListener("click", () => {
+        sim.toggle(i)
+        draw()
+        setPaused(false)
+      })
+    })
+    pause.addEventListener("click", () => setPaused(!paused))
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      update()
+    }).observe(stage)
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-raft-demo]")) start(root)
+</script>
