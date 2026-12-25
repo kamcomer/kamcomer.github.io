@@ -1,5 +1,5 @@
 ---
-/** Page for one job or project: yellow header, optional demo, then the write-up beside its facts */
+/** Page for one job or project: colored header, optional demo, then the write-up beside its facts */
 import Site from "./Site.astro"
 
 interface Props {
@@ -17,10 +17,10 @@ const { title, line, description = line, facts, back, next, noindex } = Astro.pr
 
 <Site title={`${title} · Kameron Comer`} description={description} noindex={noindex}>
   <article>
-    <header class="bg-pop px-5 py-10 text-night md:px-8 md:py-14">
+    <header class="bg-band px-5 py-10 text-band-ink md:px-8 md:py-14">
       <div class="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div>
-          <a href={back.href} class="underline underline-offset-4 outline-night">{back.label}</a>
+          <a href={back.href} class="underline underline-offset-4 outline-band-ink">{back.label}</a>
           <h1 class="mt-4 font-display text-4xl leading-[1.08] font-extrabold tracking-tight md:text-5xl">{title}</h1>
           <p class="mt-4 max-w-2xl text-lg">{line}</p>
           <div class="mt-5 flex flex-wrap gap-2 empty:hidden"><slot name="actions" /></div>

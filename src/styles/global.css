@@ -17,8 +17,14 @@
   --primary: #1a3fc4;
   --secondary: #a8391f;
   --ok: #0d5c63;
-  --pop: #ffc526;
-  --pop-ink: #16181d;
+  --pop: #2f55d4;
+  --pop-ink: #fff;
+  /* Colored area at the top of the home, job, and project pages */
+  --band: #cddcff;
+  --band-ink: #16181d;
+  --band-shade: #a3b9ee;
+  --band-btn: #16181d;
+  --band-btn-ink: #fff;
   --font-body: "Red Hat Text Variable";
   --font-title: "Red Hat Display Variable";
 }
@@ -34,6 +40,13 @@
   --primary: #9db4ff;
   --secondary: #ff9a80;
   --ok: #8fd0c8;
+  --pop: #9db4ff;
+  --pop-ink: #16181d;
+  --band: #22315f;
+  --band-ink: #fff;
+  --band-shade: #16214a;
+  --band-btn: #fff;
+  --band-btn-ink: #16181d;
 }
 
 @theme inline {
@@ -49,13 +62,18 @@
   --color-ok: var(--ok);
   --color-pop: var(--pop);
   --color-pop-ink: var(--pop-ink);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-btn: var(--band-btn);
+  --color-band-btn-ink: var(--band-btn-ink);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-title), ui-sans-serif, system-ui, sans-serif;
 
-  /* Same in light and dark: the header, footer, and yellow bands */
+  /* Same in light and dark: the header and footer, and the current page's underline */
   --color-night: #16181d;
+  --color-nav: #9db4ff;
 }
 
 @layer base {

@@ -36,10 +36,10 @@ const services = [
   aria-label="Four stacked layers of engineering work, each a link"
   class="block h-auto w-full"
 >
-  <path d="M190 334L372 425L190 512L8 425Z" fill="#dc9f00"></path>
+  <path d="M190 334L372 425L190 512L8 425Z" fill="var(--band-shade)"></path>
   {
     layers.map(({ name, work, href, faces, y }) => (
-      <a href={href} aria-label={`${name}: ${work}`} class="group outline-night">
+      <a href={href} aria-label={`${name}: ${work}`} class="group outline-band-ink">
         <g class="transition-transform duration-200 group-hover:-translate-x-3.5 group-focus-visible:-translate-x-3.5">
           <path d={`M20 ${y}L190 ${y + 85}V${y + 105}L20 ${y + 20}Z`} fill={faces[1]} />
           <path d={`M360 ${y}L190 ${y + 85}V${y + 105}L360 ${y + 20}Z`} fill={faces[2]} />
@@ -94,11 +94,11 @@ const services = [
             )}
           </g>
         </g>
-        <path d={`M364 ${y + 10}h20`} stroke="#16181d" stroke-width="2.5" />
-        <text x="392" y={y + 17} font-size="25" class="fill-night font-display font-extrabold group-hover:underline">
+        <path d={`M364 ${y + 10}h20`} stroke="var(--band-ink)" stroke-width="2.5" />
+        <text x="392" y={y + 17} font-size="25" class="fill-band-ink font-display font-extrabold group-hover:underline">
           {name}
         </text>
-        <text x="392" y={y + 39} font-size="17" class="fill-night font-medium max-sm:hidden">
+        <text x="392" y={y + 39} font-size="17" class="fill-band-ink font-medium max-sm:hidden">
           {work}
         </text>
       </a>
