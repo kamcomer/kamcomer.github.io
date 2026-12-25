@@ -33,12 +33,16 @@ import { links, projects, sideProjects } from "../../data/profile"
               {p.tags.map((t) => (
                 <span class="border border-line px-2 py-0.5 font-mono text-xs text-muted">{t}</span>
               ))}
-              <a
-                href={`${links.github}/${p.repo}`}
-                class="ml-auto font-mono text-sm text-primary underline-offset-4 hover:underline"
-              >
-                source ↗
-              </a>
+              <span class="ml-auto flex gap-4 font-mono text-sm text-primary">
+                {p.live && (
+                  <a href={p.live} class="underline-offset-4 hover:underline">
+                    try it live ↗
+                  </a>
+                )}
+                <a href={`${links.github}/${p.repo}`} class="underline-offset-4 hover:underline">
+                  source ↗
+                </a>
+              </span>
             </div>
           </div>
 

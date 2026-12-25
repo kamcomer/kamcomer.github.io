@@ -38,6 +38,16 @@ const isGif = project.image?.format === "gif"
         </h1>
         <p class="mt-8 max-w-2xl text-xl text-muted">{project.summary}</p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
+          {
+            project.live && (
+              <a
+                href={project.live}
+                class="rounded-full bg-pop px-6 py-3 font-semibold text-pop-ink transition-transform hover:scale-105"
+              >
+                Try it live ↗
+              </a>
+            )
+          }
           <a
             href={`${links.github}/${project.repo}`}
             class="rounded-full bg-fg px-6 py-3 font-semibold text-bg transition-transform hover:scale-105"
