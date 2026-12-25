@@ -27,6 +27,8 @@ export interface CaseStudy {
 export interface Project {
   slug: string
   repo: string
+  /** Address of a running copy that visitors can try */
+  live?: string
   title: string
   kicker: string
   summary: string
@@ -207,6 +209,7 @@ export const projects: Project[] = [
   {
     slug: "fastapi-mongo-movies",
     repo: "fastapi-mongo-movies",
+    live: "https://react-mongo-movies-d6ao.onrender.com",
     title: "Full-Stack Movie App",
     kicker: "Product engineering",
     summary:
