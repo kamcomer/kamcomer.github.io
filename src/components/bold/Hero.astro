@@ -1,7 +1,8 @@
 ---
-import { links, profile, resumeFile, skillGroups } from "../../data/profile"
+import { links, profile, resumeFile, roles, skillGroups } from "../../data/profile"
 
 const [first, last] = profile.name.split(" ")
+const graduation = roles.find((r) => r.expected)?.expected
 const marquee = skillGroups.flatMap((g) => g.skills)
 ---
 
@@ -18,11 +19,13 @@ const marquee = skillGroups.flatMap((g) => g.skills)
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-75" />
               <span class="relative inline-flex size-2 rounded-full bg-ok" />
             </span>
-            Open to new roles
+            {profile.availability}
           </span>
         )
       }
-      <span class="text-muted">{profile.role} · {profile.location}</span>
+      <span class="text-muted">
+        {profile.role} · {profile.location}{graduation && ` · Graduating ${graduation}`}
+      </span>
     </div>
 
     <h1

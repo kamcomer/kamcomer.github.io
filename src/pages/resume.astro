@@ -48,6 +48,7 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
             <li><a href="https://kamcomer.github.io" class="hover:text-fg">kamcomer.github.io</a></li>
           </ul>
           <p class="mt-6 text-muted">{profile.bio[0]}</p>
+          {profile.openToWork && <p class="mt-2 text-muted">{profile.availability}.</p>}
         </header>
 
         <section class="border-b border-line py-8">
@@ -115,7 +116,9 @@ const span = (r: (typeof roles)[number]) => (r.start === r.end ? r.start : `${r.
                 <div class="mt-6">
                   <h3 class="font-display text-lg font-bold">{r.title}</h3>
                   <p>{r.company}</p>
-                  <p class="font-mono text-sm text-muted">{span(r)}</p>
+                  <p class="font-mono text-sm text-muted">
+                    {span(r)}{r.expected && ` (expected ${r.expected})`}
+                  </p>
                   {r.courses && <p class="mt-1 text-sm text-muted">Coursework: {r.courses.join(", ")}</p>}
                 </div>
               ))
