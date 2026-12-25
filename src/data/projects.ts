@@ -71,6 +71,7 @@ export const projects: Project[] = [
         "Raft leader election with term-based role transitions (follower → candidate → leader)",
         "Majority-based write replication with append and heartbeat coordination",
         "Write-ahead log with replay for command durability across restarts",
+        "Catch-up for nodes that were down, from the leader's log or a snapshot",
         "Separate HTTP surfaces: a client API (/client/v1) and an internal Raft API (/internal/v1)",
         "Resilient peer transport with timeouts, retries with backoff, and structured error categories",
         "Runtime metrics per RPC type and an incident-triage runbook for election and replication issues",
@@ -97,7 +98,7 @@ export const projects: Project[] = [
       metrics: [
         { value: "3", label: "node cluster on Kubernetes" },
         { value: "0.044s", label: "to replay a 3,000-entry log on recovery" },
-        { value: "8", label: "internal Raft endpoints" },
+        { value: "9", label: "internal node-to-node and status endpoints" },
         { value: "5", label: "categories of peer-RPC failure tracked" },
       ],
       engineering: [
