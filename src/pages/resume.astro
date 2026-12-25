@@ -57,14 +57,13 @@ const education = roles.filter((r) => r.kind === "education")
                 </h3>
                 <span class="text-muted">{span(r)}</span>
               </div>
-              {r.highlights ? (
+              <p class="mt-1">{r.summary}</p>
+              {r.highlights && (
                 <ul class="mt-2 list-disc space-y-1 pl-5">
                   {r.highlights.map((h) => (
                     <li class="break-inside-avoid">{h}</li>
                   ))}
                 </ul>
-              ) : (
-                <p class="mt-1">{r.summary}</p>
               )}
             </div>
           ))

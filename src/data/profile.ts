@@ -46,7 +46,7 @@ export interface Role {
   /** Expected graduation year for a degree in progress */
   expected?: string
   summary: string
-  /** Detailed bullets for the resume page, shown in place of the summary */
+  /** Detailed bullets for the resume page, shown under the summary */
   highlights?: string[]
   /** Headline number shown on the job card and its page */
   result?: Metric
@@ -151,14 +151,14 @@ export const roles: Role[] = [
     kind: "education",
   },
   {
-    title: "Software Engineer (Automation)",
+    title: "Quality Assurance Engineer",
     company: "Synfinii",
     slug: "synfinii",
     note: "Formerly SalesPage",
     where: "Remote",
     start: "2023",
     end: "2025",
-    summary: "Built an internal developer platform from scratch at a fintech company.",
+    summary: "Built internal platforms, tooling, and test automation.",
     highlights: [
       "Designed and built an internal developer platform with a Python execution engine and a Vue.js and TypeScript frontend, packaged with Docker Compose.",
       "Owned the Jenkins CI/CD pipelines and pull request preview environments, and cut release regression cycles by 60%.",
