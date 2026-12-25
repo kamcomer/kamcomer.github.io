@@ -14,7 +14,7 @@ const background: Record<ArtName, string> = {
   adder: "#0d5c63",
   kvstore: "#2443c9",
   spectrometer: "#e8553a",
-  victim: "#c8d3ff",
+  victim: "#fbdc85",
   wib: "#16181d",
   http: "#8fd0c8",
   movies: "#972d18",
@@ -80,10 +80,10 @@ const waiting = [1, 4, 5]
     name === "victim" && (
       <>
         {range(6).map((i) => (
-          <rect x={26 + i * 46} y="32" width="38" height="42" rx="4" fill={i === 2 ? "#ffc526" : "#2443c9"} />
+          <rect x={26 + i * 46} y="32" width="38" height="42" rx="4" fill={i === 2 ? "#e8553a" : "#2443c9"} />
         ))}
         {range(3).map((i) => (
-          <rect x={74 + i * 46} y="112" width="38" height="36" rx="4" fill={i === 1 ? "#e8553a" : "#fff"} />
+          <rect x={74 + i * 46} y="112" width="38" height="36" rx="4" fill={i === 1 ? "#2443c9" : "#fff"} />
         ))}
         <path d="M130 80v26m-7-8 7 8 7-8M148 106V80m-7 8 7-8 7 8" fill="none" stroke="#16181d" stroke-width="4" />
       </>

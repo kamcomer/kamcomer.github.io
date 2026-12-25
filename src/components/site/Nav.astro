@@ -20,7 +20,7 @@ const path = Astro.url.pathname
           <a
             href={item.href}
             aria-current={item.match.test(path) ? "page" : undefined}
-            class="flex h-11 items-center border-b-4 border-transparent px-[0.3rem] pt-1 text-[0.8rem] outline-white hover:border-white/40 aria-[current]:border-pop min-[360px]:px-2 min-[360px]:text-[0.9rem] sm:h-14 sm:px-3 sm:text-base"
+            class="flex h-11 items-center border-b-4 border-transparent px-[0.3rem] pt-1 text-[0.8rem] outline-white hover:border-white/40 aria-[current]:border-nav min-[360px]:px-2 min-[360px]:text-[0.9rem] sm:h-14 sm:px-3 sm:text-base"
           >
             {item.label}
           </a>

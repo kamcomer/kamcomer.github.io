@@ -6,13 +6,13 @@ import { jobs, profile } from "../data/profile"
 import { work } from "../data/work"
 import Site from "../layouts/Site.astro"
 
-const button = "inline-flex min-h-12 items-center rounded-md px-5 font-bold outline-night"
+const button = "inline-flex min-h-12 items-center rounded-md px-5 font-bold outline-band-ink"
 const heading = "font-display text-3xl font-extrabold tracking-tight"
 const more = "whitespace-nowrap text-primary underline underline-offset-4"
 ---
 
 <Site>
-  <section class="bg-pop px-5 py-8 text-night md:px-8 md:py-14">
+  <section class="bg-band px-5 py-8 text-band-ink md:px-8 md:py-14">
     <div class="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
         <h1 class="font-display text-4xl leading-[1.08] font-extrabold tracking-tight lg:text-[3.25rem]">
@@ -20,8 +20,8 @@ const more = "whitespace-nowrap text-primary underline underline-offset-4"
         </h1>
         <p class="mt-5 max-w-md text-lg">{profile.tagline}</p>
         <div class="mt-6 flex flex-wrap gap-2">
-          <a href="/projects/" class:list={[button, "bg-night text-white"]}>See projects</a>
-          <a href="/resume/" class:list={[button, "border-2 border-night"]}>Read resume</a>
+          <a href="/projects/" class:list={[button, "bg-band-btn text-band-btn-ink"]}>See projects</a>
+          <a href="/resume/" class:list={[button, "border-2 border-band-ink"]}>Read resume</a>
         </div>
         {profile.openToWork && <p class="mt-5 font-medium">{profile.availability}.</p>}
       </div>

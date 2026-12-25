@@ -17,7 +17,7 @@ const { slug } = Astro.params
 const { item, next } = findWork(`/projects/${slug}/`)
 const project = projects.find((p) => p.slug === slug)
 const cs = project?.caseStudy
-const button = "inline-flex min-h-11 items-center rounded-md px-5 font-bold outline-night"
+const button = "inline-flex min-h-11 items-center rounded-md px-5 font-bold outline-band-ink"
 ---
 
 <Detail
@@ -32,13 +32,13 @@ const button = "inline-flex min-h-11 items-center rounded-md px-5 font-bold outl
     project && (
       <Fragment slot="actions">
         {project.live && (
-          <a href={project.live} class:list={[button, "bg-night text-white"]}>
+          <a href={project.live} class:list={[button, "bg-band-btn text-band-btn-ink"]}>
             Try it live
           </a>
         )}
         <a
           href={`${links.github}/${project.repo}`}
-          class:list={[button, project.live ? "border-2 border-night" : "bg-night text-white"]}
+          class:list={[button, project.live ? "border-2 border-band-ink" : "bg-band-btn text-band-btn-ink"]}
         >
           View source
         </a>
