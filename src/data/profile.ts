@@ -8,6 +8,8 @@ export interface Profile {
   location: string
   /** Flip to false when not looking; drives the status badge in the hero */
   openToWork: boolean
+  /** Shown in the badge and on the resume while openToWork is true */
+  availability: string
   headline: string
   tagline: string
   bio: string[]
@@ -33,6 +35,8 @@ export interface Role {
   company: string
   start: string
   end: string
+  /** Expected graduation year for a degree in progress */
+  expected?: string
   summary: string
   /** Detailed bullets for the resume page, shown in place of the summary */
   highlights?: string[]
@@ -49,6 +53,7 @@ export const profile: Profile = {
   role: "Software Engineer",
   location: "Remote, US",
   openToWork: true,
+  availability: "Open to internships or full-time work while I study",
   headline: "I build the systems underneath the product.",
   tagline:
     "Backend services, platform tooling, and embedded-adjacent engineering, built to stay up and easy to reason about.",
@@ -111,7 +116,9 @@ export const roles: Role[] = [
     company: "Purdue University",
     start: "2026",
     end: "Present",
-    summary: "Graduate study in electrical and computer engineering, started August 2026.",
+    expected: "2028",
+    summary:
+      "Graduate study in electrical and computer engineering, started August 2026. Expected to graduate in 2028.",
     tech: [],
     courses: ["Computer Architecture (ECE 565)", "MOS VLSI Design (ECE 559)"],
     kind: "education",
