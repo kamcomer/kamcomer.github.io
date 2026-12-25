@@ -6,8 +6,8 @@ const patterns = [
   { label: "Two blocks, one slot", sequence: "AEAEAEAE" },
   { label: "A steady stream", sequence: BLOCKS.join("") },
 ]
-const cell = "h-11 rounded-xl border-2 border-dashed border-line-strong sm:h-14"
-const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
+const cell = "h-11 rounded-md border-2 border-dashed border-line-strong sm:h-14"
+const button = "min-h-11 rounded-md px-5 py-2 text-sm font-semibold"
 ---
 
 <noscript>
@@ -18,10 +18,10 @@ const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
   </style>
 </noscript>
 
-<section data-victim-demo class="border-y border-line bg-bg-2 px-4 py-16 md:px-8 md:py-24">
-  <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+<section data-victim-demo class="bg-bg-2 px-5 py-14 md:px-8 md:py-20">
+  <div class="mx-auto grid max-w-6xl gap-x-12 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
     <div>
-      <h2 class="font-display text-4xl font-bold tracking-tight md:text-5xl">See a block get rescued</h2>
+      <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">See a block get rescued</h2>
       <p class="mt-4 text-lg">
         A cache keeps recently used data close to the processor. In this one, each block of data has
         only one slot it can use, so blocks that share a slot keep pushing each other out. The victim
@@ -47,7 +47,7 @@ const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
     </div>
 
     <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      <div class="rounded-3xl border border-line bg-bg p-4 sm:p-6">
+      <div class="rounded-lg border border-line bg-bg p-4 sm:p-6">
         <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span class="font-semibold">Processor asks for</span>
           <span data-queue class="flex font-mono text-sm" aria-hidden="true"></span>
@@ -91,7 +91,7 @@ const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
                 type="button"
                 data-block={b}
                 aria-label={`Ask for block ${b}, which uses slot ${slotOf(b) + 1}`}
-                class="h-11 cursor-pointer rounded-xl border border-line-strong bg-bg-3 font-mono text-lg font-bold hover:border-fg data-current:border-pop data-current:ring-2 data-current:ring-pop"
+                class="h-11 cursor-pointer rounded-md border border-line-strong bg-bg-3 font-mono text-lg font-bold hover:border-fg data-current:border-pop data-current:ring-2 data-current:ring-pop"
               >
                 {b}
               </button>

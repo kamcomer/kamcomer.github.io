@@ -1,0 +1,25 @@
+---
+import type { Section } from "../../data/work"
+
+interface Props {
+  sections: Section[]
+}
+
+const { sections } = Astro.props
+---
+
+{
+  sections.map((s) => (
+    <section>
+      <h2>{s.heading}</h2>
+      {s.text && <p>{s.text}</p>}
+      {s.list && (
+        <ul>
+          {s.list.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))
+}

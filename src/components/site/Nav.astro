@@ -1,0 +1,32 @@
+---
+import ThemeToggle from "../shared/ThemeToggle.astro"
+
+const items = [
+  { href: "/", label: "Home", match: /^\/$/ },
+  { href: "/employment/", label: "Employment", match: /^\/employment/ },
+  { href: "/projects/", label: "Projects", match: /^\/(projects|research)/ },
+  { href: "/resume/", label: "Resume", match: /^\/resume/ },
+  { href: "/about/", label: "About", match: /^\/about/ },
+]
+const path = Astro.url.pathname
+---
+
+<header class="sticky top-0 z-40 bg-night text-white print:hidden">
+  <div class="flex flex-wrap items-center gap-x-4 px-5 md:px-8">
+    <a href="/" class="mr-auto flex min-h-11 items-center font-display text-lg font-extrabold outline-white">Kam Comer</a>
+    <nav aria-label="Main" class="-mx-[0.3rem] flex min-[360px]:-mx-2 max-sm:order-last max-sm:w-full">
+      {
+        items.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.match.test(path) ? "page" : undefined}
+            class="flex h-11 items-center border-b-4 border-transparent px-[0.3rem] pt-1 text-[0.8rem] outline-white hover:border-white/40 aria-[current]:border-pop min-[360px]:px-2 min-[360px]:text-[0.9rem] sm:h-14 sm:px-3 sm:text-base"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeToggle class="size-11 rounded-md outline-white hover:bg-white/10" />
+  </div>
+</header>

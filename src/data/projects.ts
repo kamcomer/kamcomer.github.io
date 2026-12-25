@@ -302,12 +302,6 @@ export const sideProjects: SideProject[] = [
     lang: "C",
   },
   {
-    repo: "pygit",
-    title: "pygit",
-    summary: "Minimal Git implementation for learning internals",
-    lang: "Python",
-  },
-  {
     repo: "pychat",
     title: "pychat",
     summary: "Real-time TCP chat server and client on asyncio",

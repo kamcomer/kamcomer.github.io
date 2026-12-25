@@ -13,7 +13,7 @@ const machines = [
 ]
 const MOST_FETCHES = 4
 const cell = "rounded-lg border border-dashed border-line-strong"
-const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
+const button = "min-h-11 rounded-md px-5 py-2 text-sm font-semibold"
 ---
 
 <noscript>
@@ -24,10 +24,10 @@ const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
   </style>
 </noscript>
 
-<section data-wib-demo class="mb-16 border-y border-line bg-bg-2 px-4 py-16 md:px-8 md:py-24">
-  <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+<section data-wib-demo class="bg-bg-2 px-5 py-14 md:px-8 md:py-20">
+  <div class="mx-auto grid max-w-6xl gap-x-12 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
     <div>
-      <h2 class="font-display text-4xl font-bold tracking-tight md:text-5xl">Watch the line keep moving</h2>
+      <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Watch the line keep moving</h2>
       <p class="mt-4 text-lg">
         A processor picks its next job from a short list called the issue queue. Fetching data from
         memory is slow, and jobs that need that data clog the list while they wait. The buffer gives
@@ -56,7 +56,7 @@ const button = "min-h-11 rounded-full px-5 py-2 text-sm font-semibold"
       <div class="grid grid-cols-2 gap-2 sm:gap-4">
         {
           machines.map((m) => (
-            <div data-machine={m.key} class="min-w-0 rounded-3xl border border-line bg-bg p-3 sm:p-5">
+            <div data-machine={m.key} class="min-w-0 rounded-lg border border-line bg-bg p-3 sm:p-5">
               <h3 class="font-semibold">{m.label}</h3>
               <p data-status class="mt-1 text-sm data-stuck:font-semibold data-stuck:text-secondary" />
 

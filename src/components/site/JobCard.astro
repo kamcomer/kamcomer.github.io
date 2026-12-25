@@ -1,0 +1,25 @@
+---
+import { span } from "../../data/profile"
+import type { Role } from "../../data/profile"
+
+interface Props {
+  job: Role
+}
+
+const { job } = Astro.props
+---
+
+<a href={`/employment/${job.slug}/`} class="group flex flex-col rounded-lg bg-bg-2 p-6 md:p-7">
+  <span class="text-[0.95rem] text-muted">{span(job)}</span>
+  <h3 class="mt-2 font-display text-2xl font-extrabold">{job.company}</h3>
+  <span class="mt-2">{job.title}. {job.summary}</span>
+  {
+    job.result && (
+      <>
+        <span class="mt-6 font-display text-6xl leading-none font-extrabold tracking-tight">{job.result.value}</span>
+        <span class="mt-2 mb-5">{job.result.label}</span>
+      </>
+    )
+  }
+  <span class="mt-auto font-bold text-primary group-hover:underline">Read more</span>
+</a>

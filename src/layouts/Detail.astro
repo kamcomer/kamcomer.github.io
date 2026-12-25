@@ -1,0 +1,82 @@
+---
+/** Page for one job or project: yellow header, optional demo, then the write-up beside its facts */
+import Site from "./Site.astro"
+
+interface Props {
+  title: string
+  line: string
+  description?: string
+  facts: Record<string, string>
+  back: { href: string; label: string }
+  next: { href: string; title: string }
+  noindex?: boolean
+}
+
+const { title, line, description = line, facts, back, next, noindex } = Astro.props
+---
+
+<Site title={`${title} · Kameron Comer`} description={description} noindex={noindex}>
+  <article>
+    <header class="bg-pop px-5 py-10 text-night md:px-8 md:py-14">
+      <div class="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <div>
+          <a href={back.href} class="underline underline-offset-4 outline-night">{back.label}</a>
+          <h1 class="mt-4 font-display text-4xl leading-[1.08] font-extrabold tracking-tight md:text-5xl">{title}</h1>
+          <p class="mt-4 max-w-2xl text-lg">{line}</p>
+          <div class="mt-5 flex flex-wrap gap-2 empty:hidden"><slot name="actions" /></div>
+        </div>
+        <slot name="picture" />
+      </div>
+    </header>
+
+    <slot name="demo" />
+
+    <div class="px-5 py-12 md:px-8 md:py-16">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <dl class="self-start rounded-lg bg-bg-2 p-6 lg:order-last">
+            {
+              Object.entries(facts).map(([name, value]) => (
+                <div class="mt-4 first:mt-0">
+                  <dt class="text-[0.95rem] text-muted">{name}</dt>
+                  <dd class="font-medium">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="writeup"><slot /></div>
+        </div>
+        <nav aria-label="More" class="mt-14 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t-2 border-line pt-5">
+          <a href={back.href} class="text-primary underline underline-offset-4">{back.label}</a>
+          <a href={next.href} class="text-primary underline underline-offset-4">Next: {next.title}</a>
+        </nav>
+      </div>
+    </div>
+  </article>
+</Site>
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .writeup {
+    > section + section {
+      @apply mt-10;
+    }
+    h2 {
+      @apply mb-3 font-display text-[1.65rem] leading-tight font-extrabold tracking-tight;
+    }
+    h3 {
+      @apply font-display text-xl font-extrabold;
+    }
+    p,
+    li {
+      @apply max-w-[66ch];
+    }
+    ul {
+      @apply list-disc space-y-2 pl-5;
+    }
+    pre {
+      @apply overflow-x-auto rounded-lg bg-bg-2 p-5 font-mono text-xs leading-relaxed md:text-sm;
+    }
+  }
+</style>

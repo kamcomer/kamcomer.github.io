@@ -20,7 +20,7 @@ const nodes = [
 
 <div data-raft-demo class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
   <div class="lg:col-start-2 lg:row-start-1">
-    <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Knock out the leader</h2>
+    <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Knock out the leader</h2>
     <p class="mt-3 text-muted">
       Three servers keep copies of the same data, and one of them leads. Click the leader to crash it,
       and the other two will elect a replacement.
@@ -46,7 +46,7 @@ const nodes = [
             data-node={n.name}
             data-role={n.role}
             class:list={[
-              "group absolute flex h-[36%] w-[34%] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-center text-xs leading-tight transition-colors sm:gap-1 sm:text-base sm:leading-normal",
+              "group absolute flex h-[36%] w-[34%] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg border-2 text-center text-xs leading-tight transition-colors sm:gap-1 sm:text-base sm:leading-normal",
               "border-line-strong bg-bg-2 hover:border-fg",
               "data-[role=leader]:border-pop data-[role=leader]:bg-pop data-[role=leader]:text-pop-ink data-[role=leader]:hover:border-fg",
               "data-[role=candidate]:border-primary",
@@ -80,7 +80,7 @@ const nodes = [
       <button
         type="button"
         data-pause
-        class="rounded-full border border-line-strong px-4 py-1.5 text-sm font-semibold hover:border-fg"
+        class="rounded-md border border-line-strong px-4 py-1.5 text-sm font-semibold hover:border-fg"
       >
         Pause
       </button>

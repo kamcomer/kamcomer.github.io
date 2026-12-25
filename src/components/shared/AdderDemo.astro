@@ -1,0 +1,71 @@
+---
+/** Working 16-bit carry select adder: every block has both sums ready and the carry picks one */
+const button = "min-h-11 rounded-md bg-pop px-5 py-2 text-sm font-semibold text-pop-ink"
+---
+
+<noscript>
+  <style is:inline>
+    [data-adder-demo] {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<section data-adder-demo class="bg-bg-2 px-5 py-14 md:px-8 md:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Watch the carry pick</h2>
+    <p class="mt-4 max-w-2xl text-lg">
+      Every block has its answers ready. The highlighted one is what the incoming carry selects. The
+      first carry comes from the block on the right and moves left.
+    </p>
+    <p data-sum role="status" class="mt-6 font-display text-2xl font-extrabold tabular-nums md:text-3xl"></p>
+    <div data-blocks class="mt-4 grid grid-cols-2 gap-3 tabular-nums lg:grid-cols-4"></div>
+    <button type="button" data-again class:list={["mt-5", button]}>Add two new numbers</button>
+  </div>
+</section>
+
+<script>
+  const BLOCKS = 4
+  const random = () => Math.floor(Math.random() * 2 ** 15)
+  const bits = (value: number) => (value & 15).toString(2).padStart(4, "0")
+
+  function start(root: HTMLElement) {
+    const sum = root.querySelector<HTMLElement>("[data-sum]")!
+    const blocks = root.querySelector<HTMLElement>("[data-blocks]")!
+
+    function option(carry: number, value: number, picked: boolean) {
+      const el = document.createElement("p")
+      el.className = `rounded px-2 py-1 ${picked ? "bg-pop font-bold text-pop-ink" : "text-muted"}`
+      el.textContent = `carry ${carry}: ${bits(value)}`
+      return el
+    }
+
+    function add() {
+      const a = random()
+      const b = random()
+      let carry = 0
+      const cards: HTMLElement[] = []
+      for (let i = 0; i < BLOCKS; i++) {
+        const total = ((a >> (i * 4)) & 15) + ((b >> (i * 4)) & 15)
+        const card = document.createElement("div")
+        card.className = "rounded-lg border border-line bg-bg p-4"
+        const title = document.createElement("h3")
+        title.className = "mb-2 font-semibold"
+        title.textContent = `Bits ${i * 4 + 3} to ${i * 4}`
+        card.append(title, option(0, total, carry === 0))
+        // The first block always starts with a carry of 0, so it only needs one answer
+        if (i > 0) card.append(option(1, total + 1, carry === 1))
+        cards.unshift(card)
+        carry = total + carry > 15 ? 1 : 0
+      }
+      const show = (n: number) => n.toLocaleString("en-US")
+      sum.textContent = `${show(a)} + ${show(b)} = ${show(a + b)}`
+      blocks.replaceChildren(...cards)
+    }
+
+    root.querySelector("[data-again]")!.addEventListener("click", add)
+    add()
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-adder-demo]").forEach(start)
+</script>

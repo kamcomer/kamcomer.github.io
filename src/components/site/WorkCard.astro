@@ -1,0 +1,18 @@
+---
+import type { Work } from "../../data/work"
+import Art from "./Art.astro"
+
+interface Props {
+  item: Work
+}
+
+const { item } = Astro.props
+---
+
+<a href={item.href} class="group flex flex-col">
+  <Art name={item.art} />
+  <span class="mt-4 text-[0.95rem] text-muted">{item.when}</span>
+  <h3 class="mt-1 font-display text-[1.4rem] leading-tight font-extrabold">{item.title}</h3>
+  <span class="mt-2 mb-3">{item.line}</span>
+  <span class="mt-auto font-bold text-primary group-hover:underline">Read more</span>
+</a>
