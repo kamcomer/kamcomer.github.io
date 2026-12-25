@@ -39,7 +39,7 @@ Nearly everything on the site comes from three files:
 ```
 src/
 ├── components/
-│   ├── bold/          # Current design: hero, bento grid, journey, contact, nav
+│   ├── bold/          # Current design: hero, work, experience, research, contact, nav
 │   ├── industrial/    # Alternate design, served at /industrial (noindex)
 │   └── shared/        # Theme toggle, ⌘K command palette, Raft diagram and demo
 ├── data/              # Site content (see above)
