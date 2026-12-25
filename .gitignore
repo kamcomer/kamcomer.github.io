@@ -38,6 +38,7 @@ coverage
 
 # Project specific
 AGENTS.md
+CLAUDE.md
 
 # Astro
 .astro
