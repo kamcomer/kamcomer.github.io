@@ -1,0 +1,30 @@
+---
+import { profile, roles, span } from "../data/profile"
+import Site from "../layouts/Site.astro"
+
+const education = roles.filter((r) => r.kind === "education")
+---
+
+<Site title="About · Kameron Comer" description={profile.tagline}>
+  <div class="px-5 py-12 md:px-8 md:py-16">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight md:text-5xl">About</h1>
+      <div class="mt-6 max-w-[62ch] space-y-5 text-lg">
+        {profile.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <h2 class="mt-14 font-display text-2xl font-extrabold tracking-tight">Education</h2>
+      <div class="mt-5 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {
+          education.map((r) => (
+            <div class="border-t-[3px] border-pop pt-4">
+              <h3 class="font-display text-xl font-extrabold">{r.company}</h3>
+              <p class="mt-1">{r.title}</p>
+              <p class="text-muted">{r.expected ? `Graduating in ${r.expected}` : span(r)}</p>
+              {r.courses && <p class="mt-2">Coursework so far: {r.courses.join(" and ")}.</p>}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Site>

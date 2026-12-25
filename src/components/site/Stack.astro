@@ -1,0 +1,107 @@
+---
+/** Hero drawing: four stacked layers of engineering work, each a link to the page about it */
+const range = (n: number) => Array.from({ length: n }, (_, i) => i)
+
+// Bottom to top. `faces` are the top, left, and right sides of the slab.
+const layers = [
+  { name: "Silicon", work: "16-bit adder", href: "/research/carry-select-adder/", faces: ["#0d5c63", "#08393e", "#0a474d"] },
+  { name: "Boards", work: "Spectrometer", href: "/projects/spectrometer/", faces: ["#2443c9", "#132676", "#1a3299"] },
+  { name: "Embedded", work: "Gentex", href: "/employment/gentex/", faces: ["#e8553a", "#972d18", "#bd3f27"] },
+  { name: "Platforms", work: "Synfinii", href: "/employment/synfinii/", faces: ["#fbfaf5", "#c9c5b6", "#dedacb"] },
+].map((layer, i) => ({ ...layer, y: 396 - i * 100 }))
+
+const cells = ["#8fd0c8", "#3f9a97", "#ffc526", "#1f7a7d"]
+const code = [
+  [8, 40],
+  [16, 58],
+  [16, 36],
+  [24, 50],
+  [24, 62],
+  [16, 44],
+  [8, 20],
+  [8, 66],
+  [16, 52],
+]
+const services = [
+  { x: 10, y: 10, fill: "#2443c9" },
+  { x: 60, y: 10, fill: "#0d5c63" },
+  { x: 10, y: 60, fill: "#e8553a" },
+  { x: 60, y: 60, fill: "#ffc526" },
+]
+---
+
+<svg
+  viewBox="0 0 560 512"
+  role="group"
+  aria-label="Four stacked layers of engineering work, each a link"
+  class="block h-auto w-full"
+>
+  <path d="M190 334L372 425L190 512L8 425Z" fill="#dc9f00"></path>
+  {
+    layers.map(({ name, work, href, faces, y }) => (
+      <a href={href} aria-label={`${name}: ${work}`} class="group outline-night">
+        <g class="transition-transform duration-200 group-hover:-translate-x-3.5 group-focus-visible:-translate-x-3.5">
+          <path d={`M20 ${y}L190 ${y + 85}V${y + 105}L20 ${y + 20}Z`} fill={faces[1]} />
+          <path d={`M360 ${y}L190 ${y + 85}V${y + 105}L360 ${y + 20}Z`} fill={faces[2]} />
+          <path d={`M190 ${y - 85}L360 ${y}L190 ${y + 85}L20 ${y}Z`} fill={faces[0]} />
+          {/* Each picture is drawn on a flat 100 × 100 square, then tilted onto the slab */}
+          <g transform={`matrix(1.7 .85 -1.7 .85 190 ${y - 85})`}>
+            {name === "Silicon" &&
+              range(64).map((i) => {
+                const row = Math.floor(i / 8)
+                return (
+                  <rect
+                    x={5 + (i % 8) * 11.5}
+                    y={5 + row * 11.5}
+                    width="9"
+                    height={i % 3 ? 9 : 4}
+                    fill={cells[(i * 7 + row) % 4]}
+                  />
+                )
+              })}
+            {name === "Boards" && (
+              <>
+                <path
+                  d="M8 60h20l14 14v20M8 72h14l12 12v10M60 8v20l14 14h20M72 8v12l12 12h10M66 92V78l12-12h16M80 92v-8l6-6h8"
+                  fill="none"
+                  stroke="#9db4ff"
+                  stroke-width="1.6"
+                />
+                <rect x="44" y="44" width="30" height="30" fill="#16181d" />
+                <circle cx="50" cy="50" r="2" fill="#fff" />
+                <circle cx="8" cy="92" r="4" fill="#ffc526" />
+                <circle cx="92" cy="8" r="4" fill="#ffc526" />
+                <circle cx="92" cy="92" r="4" fill="#ffc526" />
+                <rect x="22" y="82" width="6" height="11" fill="#f4f1e8" />
+                <rect x="82" y="22" width="11" height="6" fill="#f4f1e8" />
+              </>
+            )}
+            {name === "Embedded" &&
+              code.map(([x, width], i) => (
+                <rect x={x} y={8 + i * 10} width={width} height="4.5" rx="1" fill={i % 4 === 2 ? "#ffc526" : "#fff"} />
+              ))}
+            {name === "Platforms" && (
+              <>
+                <path d="M26 26h48v48H26zM26 26l48 48" fill="none" stroke="#16181d" stroke-width="1.6" />
+                {services.map((s) => (
+                  <>
+                    <rect x={s.x} y={s.y} width="30" height="30" rx="3" fill={s.fill} />
+                    <rect x={s.x + 5} y={s.y + 6} width="20" height="3" fill="#fff" />
+                    <rect x={s.x + 5} y={s.y + 13} width="13" height="3" fill="#fff" />
+                  </>
+                ))}
+              </>
+            )}
+          </g>
+        </g>
+        <path d={`M364 ${y + 10}h20`} stroke="#16181d" stroke-width="2.5" />
+        <text x="392" y={y + 17} font-size="25" class="fill-night font-display font-extrabold group-hover:underline">
+          {name}
+        </text>
+        <text x="392" y={y + 39} font-size="17" class="fill-night font-medium max-sm:hidden">
+          {work}
+        </text>
+      </a>
+    ))
+  }
+</svg>

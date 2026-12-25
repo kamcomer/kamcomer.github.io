@@ -1,8 +1,7 @@
 ---
 import Base from "./Base.astro"
-import Nav from "../components/bold/Nav.astro"
-import Contact from "../components/bold/Contact.astro"
-import CommandPalette from "../components/shared/CommandPalette.astro"
+import Nav from "../components/site/Nav.astro"
+import Footer from "../components/site/Footer.astro"
 
 interface Props {
   title?: string
@@ -18,6 +17,5 @@ const { title, description, noindex } = Astro.props
   <main id="main" class="overflow-x-clip">
     <slot />
   </main>
-  <Contact />
-  <CommandPalette />
+  <Footer />
 </Base>

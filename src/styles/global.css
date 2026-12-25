@@ -7,33 +7,33 @@
  * without needing a dark: variant on every class.
  */
 :root {
-  --bg: oklch(0.97 0.003 244);
-  --bg-2: oklch(0.93 0.004 244);
-  --bg-3: oklch(0.99 0.002 244);
-  --fg: oklch(0.16 0.01 244);
-  --muted: oklch(0.45 0.01 244);
-  --line: oklch(0.85 0.006 244);
-  --line-strong: oklch(0.7 0.01 244);
-  --primary: oklch(0.48 0.16 244);
-  --secondary: oklch(0.55 0.14 64);
-  --ok: oklch(0.55 0.14 155);
-  --pop: oklch(0.62 0.24 28);
-  --pop-ink: oklch(0.99 0 0);
+  --bg: #fff;
+  --bg-2: #f3f3f0;
+  --bg-3: #fff;
+  --fg: #16181d;
+  --muted: #545963;
+  --line: #d9dbe0;
+  --line-strong: #858a95;
+  --primary: #1a3fc4;
+  --secondary: #a8391f;
+  --ok: #0d5c63;
+  --pop: #ffc526;
+  --pop-ink: #16181d;
+  --font-body: "Red Hat Text Variable";
+  --font-title: "Red Hat Display Variable";
 }
 
 .dark {
-  --bg: oklch(0.13 0.008 244);
-  --bg-2: oklch(0.17 0.01 244);
-  --bg-3: oklch(0.21 0.012 244);
-  --fg: oklch(0.95 0.005 244);
-  --muted: oklch(0.7 0.012 244);
-  --line: oklch(0.27 0.012 244);
-  --line-strong: oklch(0.4 0.015 244);
-  --primary: oklch(0.76 0.12 244);
-  --secondary: oklch(0.8 0.12 64);
-  --ok: oklch(0.78 0.15 155);
-  --pop: oklch(0.88 0.19 125);
-  --pop-ink: oklch(0.16 0.02 125);
+  --bg: #17191f;
+  --bg-2: #21242c;
+  --bg-3: #2a2e38;
+  --fg: #f1f1ee;
+  --muted: #b3b7c0;
+  --line: #383c46;
+  --line-strong: #7a7f8b;
+  --primary: #9db4ff;
+  --secondary: #ff9a80;
+  --ok: #8fd0c8;
 }
 
 @theme inline {
@@ -50,9 +50,12 @@
   --color-pop: var(--pop);
   --color-pop-ink: var(--pop-ink);
 
-  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Space Grotesk Variable", "Inter Tight Variable", ui-sans-serif, sans-serif;
+  --font-display: var(--font-title), ui-sans-serif, system-ui, sans-serif;
+
+  /* Same in light and dark: the header, footer, and yellow bands */
+  --color-night: #16181d;
 }
 
 @layer base {
@@ -66,6 +69,11 @@
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   ::selection {
     background: var(--primary);
@@ -95,22 +103,4 @@
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 48px 48px;
-}
-
-/* Scroll-driven reveal; browsers without view timelines just show content */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(2.5rem) scale(0.98);
-  }
 }

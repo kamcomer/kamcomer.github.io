@@ -1,0 +1,18 @@
+---
+import { links, profile, social } from "../../data/profile"
+
+const link = "inline-flex min-h-11 items-center underline underline-offset-4 outline-white hover:decoration-2"
+---
+
+<footer class="bg-night px-5 py-12 text-white md:px-8 md:py-16 print:hidden">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display text-3xl font-extrabold tracking-tight">Get in touch</h2>
+    {profile.openToWork && <p class="mt-2">{profile.availability}.</p>}
+    <div class="mt-4 flex flex-wrap gap-x-7">
+      <a href={links.email} class={link}>{social.email}</a>
+      <a href={links.linkedin} class={link}>LinkedIn</a>
+      <a href={links.github} class={link}>GitHub</a>
+      <a href="/resume/" class={link}>Resume</a>
+    </div>
+  </div>
+</footer>

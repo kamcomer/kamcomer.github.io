@@ -1,0 +1,32 @@
+---
+import JobCard from "../../components/site/JobCard.astro"
+import { jobs, roles, span } from "../../data/profile"
+import Site from "../../layouts/Site.astro"
+
+const earlier = roles.filter((r) => r.kind === "work" && !r.slug)
+---
+
+<Site title="Employment · Kameron Comer" description="Where Kam Comer has worked, and what came of it.">
+  <div class="px-5 py-12 md:px-8 md:py-16">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight md:text-5xl">Employment</h1>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        {jobs.map((job) => <JobCard job={job} />)}
+      </div>
+      <h2 class="mt-14 font-display text-2xl font-extrabold tracking-tight">While I was in school</h2>
+      <div class="mt-5 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {
+          earlier.map((r) => (
+            <div class="border-t-2 border-line pt-4">
+              <span class="text-[0.95rem] text-muted">{span(r)}</span>
+              <h3 class="mt-1 font-display text-xl font-extrabold">{r.company}</h3>
+              <p class="mt-1">
+                {r.title}. {r.summary}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Site>

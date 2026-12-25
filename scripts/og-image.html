@@ -5,34 +5,49 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: "Space Grotesk";
-        font-weight: 300 700;
-        src: url("../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
+        font-family: "Red Hat Display";
+        font-weight: 300 900;
+        src: url("../node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2");
       }
       * { box-sizing: border-box; margin: 0; }
       body {
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 40px;
+        align-items: center;
         padding: 64px 72px;
-        background: oklch(0.13 0.008 244);
-        color: oklch(0.95 0.005 244);
-        font-family: "Space Grotesk";
+        background: #ffc526;
+        color: #16181d;
+        font-family: "Red Hat Display";
       }
-      h1 { font-size: 184px; line-height: 0.84; letter-spacing: -0.055em; text-transform: uppercase; }
-      h1 span { display: block; }
-      h1 span + span { color: transparent; -webkit-text-stroke: 3px oklch(0.95 0.005 244); }
-      h2 { font-size: 50px; font-weight: 500; letter-spacing: -0.02em; }
-      mark { padding: 0 12px; border-radius: 14px; background: oklch(0.88 0.19 125); color: oklch(0.16 0.02 125); }
-      p { display: flex; justify-content: space-between; font-size: 30px; color: oklch(0.75 0.012 244); }
+      h1 { font-size: 104px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+      h2 { margin-top: 28px; font-size: 44px; font-weight: 700; line-height: 1.15; }
+      p { margin-top: 48px; font-size: 28px; font-weight: 500; }
     </style>
   </head>
   <body>
-    <h1><span>Kameron</span><span>Comer</span></h1>
-    <h2>I build the <mark>systems</mark> underneath the product.</h2>
-    <p><span>Software Engineer</span><span>kamcomer.github.io</span></p>
+    <div>
+      <h1>Kameron Comer</h1>
+      <h2>An engineer who works from the chip up to the platform.</h2>
+      <p>kamcomer.github.io</p>
+    </div>
+    <svg viewBox="0 0 380 510">
+      <path d="M190 334L372 425L190 512L8 425Z" fill="#dc9f00" />
+      <g transform="translate(0 396)" fill="#0d5c63">
+        <path d="M190-85L360 0L190 85L20 0Z" /><path d="M20 0L190 85V105L20 20Z" fill="#08393e" /><path d="M360 0L190 85V105L360 20Z" fill="#0a474d" />
+      </g>
+      <g transform="translate(0 296)" fill="#2443c9">
+        <path d="M190-85L360 0L190 85L20 0Z" /><path d="M20 0L190 85V105L20 20Z" fill="#132676" /><path d="M360 0L190 85V105L360 20Z" fill="#1a3299" />
+      </g>
+      <g transform="translate(0 196)" fill="#e8553a">
+        <path d="M190-85L360 0L190 85L20 0Z" /><path d="M20 0L190 85V105L20 20Z" fill="#972d18" /><path d="M360 0L190 85V105L360 20Z" fill="#bd3f27" />
+      </g>
+      <g transform="translate(0 96)" fill="#fbfaf5">
+        <path d="M190-85L360 0L190 85L20 0Z" /><path d="M20 0L190 85V105L20 20Z" fill="#c9c5b6" /><path d="M360 0L190 85V105L360 20Z" fill="#dedacb" />
+      </g>
+    </svg>
   </body>
 </html>
